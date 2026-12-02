@@ -1,0 +1,10 @@
+{"name":"filter-clothing","path":"/filter","status":200,"ms":26.311,"outcome":"served"}
+{"name":"profile-alice","path":"/profile","status":200,"ms":15.149,"outcome":"served"}
+{"name":"login-carol","path":"/login","status":200,"ms":19.729,"outcome":"served"}
+{"name":"search-jacket","path":"/search","status":200,"ms":11.656,"outcome":"served"}
+{"name":"login-form-erin","path":"/login","status":200,"ms":3.18,"outcome":"served"}
+{"name":"login-wrong-password","path":"/login","status":401,"ms":2.472,"outcome":"served"}
+{"name":"profile-unknown","path":"/profile","status":404,"ms":2.066,"outcome":"served"}
+{"name":"search-price-text","path":"/search","status":200,"ms":2.023,"outcome":"served"}
+{"name":"search-kettle","path":"/search","status":200,"ms":2.333,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":2.423,"outcome":"served"}

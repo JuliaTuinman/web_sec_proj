@@ -4,7 +4,7 @@ services:
     container_name: mqm-mongo
     command: ["mongod", "--quiet"]  # suppress per-connection log spam from the healthcheck
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017" # changed from 27017:27017 to restrict the vulnerable testbed to your computer
     volumes:
       - mongo-data:/data/db
     healthcheck:
@@ -28,7 +28,7 @@ services:
     build: ./testbed
     container_name: mqm-app
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000" # changed from 3000:3000 for the same reason listed above
     environment:
       MONGO_URL: mongodb://mongo:27017
       DB_NAME: testbed

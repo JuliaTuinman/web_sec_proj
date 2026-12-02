@@ -1,0 +1,182 @@
+[
+  {
+    "defense": "none",
+    "endpoint": "/login",
+    "total": 10,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "none",
+    "endpoint": "/profile",
+    "total": 15,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "none",
+    "endpoint": "/search",
+    "total": 35,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "none",
+    "endpoint": "/filter",
+    "total": 40,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "sanitizer",
+    "endpoint": "/login",
+    "total": 10,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "sanitizer",
+    "endpoint": "/profile",
+    "total": 15,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "sanitizer",
+    "endpoint": "/search",
+    "total": 35,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "sanitizer",
+    "endpoint": "/filter",
+    "total": 40,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "sanitizefilter",
+    "endpoint": "/login",
+    "total": 10,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "sanitizefilter",
+    "endpoint": "/profile",
+    "total": 15,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "sanitizefilter",
+    "endpoint": "/search",
+    "total": 35,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "sanitizefilter",
+    "endpoint": "/filter",
+    "total": 40,
+    "rejected": 40,
+    "fpr_pct": 100,
+    "explicit_403": 40,
+    "server_errors": 0
+  },
+  {
+    "defense": "regex",
+    "endpoint": "/login",
+    "total": 10,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "regex",
+    "endpoint": "/profile",
+    "total": 15,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "regex",
+    "endpoint": "/search",
+    "total": 35,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "regex",
+    "endpoint": "/filter",
+    "total": 40,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "mqm",
+    "endpoint": "/login",
+    "total": 10,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "mqm",
+    "endpoint": "/profile",
+    "total": 15,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "mqm",
+    "endpoint": "/search",
+    "total": 35,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  },
+  {
+    "defense": "mqm",
+    "endpoint": "/filter",
+    "total": 40,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "explicit_403": 0,
+    "server_errors": 0
+  }
+]

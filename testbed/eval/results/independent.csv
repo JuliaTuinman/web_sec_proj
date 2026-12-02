@@ -1,0 +1,6 @@
+defense,learned_shapes,total,rejected,fpr_pct,explicit_403,server_errors
+none,,100,0,0,0,0
+sanitizer,,100,0,0,0,0
+sanitizefilter,,100,40,40,40,0
+regex,,100,0,0,0,0
+mqm,6,100,0,0,0,0

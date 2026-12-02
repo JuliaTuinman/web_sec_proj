@@ -1,0 +1,8 @@
+{"name":"profile-dave","path":"/profile","status":200,"ms":14.228,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":10.526,"outcome":"served"}
+{"name":"profile-empty","path":"/profile","status":404,"ms":6.837,"outcome":"served"}
+{"name":"search-kettle","path":"/search","status":200,"ms":6.827,"outcome":"served"}
+{"name":"search-no-hit","path":"/search","status":200,"ms":2.312,"outcome":"served"}
+{"name":"profile-carol","path":"/profile","status":200,"ms":1.992,"outcome":"served"}
+{"name":"search-price-text","path":"/search","status":200,"ms":1.843,"outcome":"served"}
+{"name":"filter-unknown-category","path":"/filter","status":200,"ms":11.746,"outcome":"served"}

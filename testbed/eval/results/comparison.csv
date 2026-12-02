@@ -1,0 +1,6 @@
+defense,attacks,prevented,prevention_pct,attack_403,attack_5xx,benign,rejected,fpr_pct,median_ms,p95_ms,added_ms,overhead_pct
+none,35,0,0,0,0,500,0,0,1.736,6.569,0,0
+sanitizer,35,26,74.286,0,0,500,0,0,1.632,5.852,-0.104,-5.991
+sanitizefilter,35,35,100,9,0,500,100,20,1.599,2.952,-0.137,-7.892
+regex,35,33,94.286,33,0,500,20,4,1.742,5.994,0.006,0.346
+mqm,35,35,100,35,0,500,0,0,1.765,6.446,0.029,1.671

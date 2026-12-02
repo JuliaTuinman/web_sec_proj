@@ -1,0 +1,102 @@
+[
+  {
+    "coverage_pct": 10,
+    "training_count": 3,
+    "test_count": 25,
+    "rejected": 7,
+    "fpr_pct": 28,
+    "heldout_count": 22,
+    "heldout_rejected": 7,
+    "heldout_fpr_pct": 31.818
+  },
+  {
+    "coverage_pct": 20,
+    "training_count": 5,
+    "test_count": 25,
+    "rejected": 2,
+    "fpr_pct": 8,
+    "heldout_count": 20,
+    "heldout_rejected": 2,
+    "heldout_fpr_pct": 10
+  },
+  {
+    "coverage_pct": 30,
+    "training_count": 8,
+    "test_count": 25,
+    "rejected": 2,
+    "fpr_pct": 8,
+    "heldout_count": 17,
+    "heldout_rejected": 2,
+    "heldout_fpr_pct": 11.765
+  },
+  {
+    "coverage_pct": 40,
+    "training_count": 10,
+    "test_count": 25,
+    "rejected": 2,
+    "fpr_pct": 8,
+    "heldout_count": 15,
+    "heldout_rejected": 2,
+    "heldout_fpr_pct": 13.333
+  },
+  {
+    "coverage_pct": 50,
+    "training_count": 13,
+    "test_count": 25,
+    "rejected": 2,
+    "fpr_pct": 8,
+    "heldout_count": 12,
+    "heldout_rejected": 2,
+    "heldout_fpr_pct": 16.667
+  },
+  {
+    "coverage_pct": 60,
+    "training_count": 15,
+    "test_count": 25,
+    "rejected": 2,
+    "fpr_pct": 8,
+    "heldout_count": 10,
+    "heldout_rejected": 2,
+    "heldout_fpr_pct": 20
+  },
+  {
+    "coverage_pct": 70,
+    "training_count": 18,
+    "test_count": 25,
+    "rejected": 2,
+    "fpr_pct": 8,
+    "heldout_count": 7,
+    "heldout_rejected": 2,
+    "heldout_fpr_pct": 28.571
+  },
+  {
+    "coverage_pct": 80,
+    "training_count": 20,
+    "test_count": 25,
+    "rejected": 2,
+    "fpr_pct": 8,
+    "heldout_count": 5,
+    "heldout_rejected": 2,
+    "heldout_fpr_pct": 40
+  },
+  {
+    "coverage_pct": 90,
+    "training_count": 23,
+    "test_count": 25,
+    "rejected": 2,
+    "fpr_pct": 8,
+    "heldout_count": 2,
+    "heldout_rejected": 2,
+    "heldout_fpr_pct": 100
+  },
+  {
+    "coverage_pct": 100,
+    "training_count": 25,
+    "test_count": 25,
+    "rejected": 0,
+    "fpr_pct": 0,
+    "heldout_count": 0,
+    "heldout_rejected": 0,
+    "heldout_fpr_pct": null
+  }
+]

@@ -1,0 +1,5 @@
+{"name":"search-price-text","path":"/search","status":200,"ms":14.532,"outcome":"served"}
+{"name":"search-no-hit","path":"/search","status":200,"ms":3.38,"outcome":"served"}
+{"name":"profile-alice","path":"/profile","status":200,"ms":8.826,"outcome":"served"}
+{"name":"filter-electronics","path":"/filter","status":200,"ms":20.113,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":13.518,"outcome":"served"}
