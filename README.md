@@ -12,10 +12,51 @@ Mongoose `sanitizeFilter`, a regex filter, MQM), and the evaluation harness.
 ## Status
 | Piece | Owner | State |
 |---|---|---|
-| Testbed app, Docker, seed data | Julia | Done, smoke-tested |
+| Testbed app, Docker, seed data, `$regex` endpoint (`/browse`), integration and final evaluation run | Julia | Done, smoke-tested, 21/21 tests pass |
 | MQM (driver wrapping, shapes, modes) | Philip | Done, unit + end-to-end tested (`npm test`) |
 | Payloads, baselines, traffic generator | Samson | Done (`eval/`, `protections/regex.js`, `protections/sanitizefilter.js`) |
-| Test harness, metrics, results table | teammate | TODO |
+| Test harness, metrics, latency, training-coverage experiments, results | Jonathan | Done (`eval/harness.js`, `eval/extended_eval.js`, `eval/results/`) |
+| Final report | everyone | In progress |
+
+### Contributions
+- **Julia Tuinman (testbed, `$regex` endpoint, integration)**
+  - Built the testbed: the Express 4 app with its intentionally vulnerable endpoints, the Docker Compose setup
+    (MongoDB, seed job, app), the deterministic seed data and `smoke-test.sh`.
+  - Added `/browse`, the endpoint from the proposal that **legitimately uses `$regex`**. It tests whether a defense
+    is "precise, not blanket": it must allow `$regex` on `name` while blocking an operator injected into
+    `category`. It also carries the shape-preserving attack the proposal names as MQM's limitation (a malicious
+    pattern inside the learned `$regex`).
+  - Extended the workloads for it: 7 new attacks (4 operator, plus the new `regex-pattern` family of 3), 8 benign
+    requests with exact-result oracles, 20 requests in the independent benign set, and new unit tests for MQM and
+    the sanitizeFilter baseline.
+  - Reviewed and merged each member's branch. Made `harness.js` generate `attack_families.csv` (it was written by
+    hand) and the attack-family chart read its families from the data. Reran every experiment on the five-endpoint
+    testbed and wrote up the results in [`testbed/eval/README.md`](testbed/eval/README.md#evaluation-results).
+- **Philip Palomeque (MQM detector):** driver interception, shape extraction, `$where` JavaScript structure,
+  call-site keying, learn/enforce/monitor modes, block explanations, unit and end-to-end tests.
+- **Samson Cournane (attacks and baselines):** the adapted payload set with a per-request oracle, the
+  express-mongo-sanitize, Mongoose `sanitizeFilter` and regex-signature baselines, and the benign traffic generator.
+- **Jonathan Wang (evaluation and reporting):** the automated test harness that switches defenses, trains MQM and
+  measures each setup (`eval/harness.js`): attack prevention, false positive rate, median and p95 latency and
+  overhead, and the fixed-order training-coverage experiment. The extended evaluation (`eval/extended_eval.js`): an
+  independent benign test set validated against the unprotected app, and a randomized training-coverage experiment
+  over five seeds. Plotting scripts, the results tables and figures, and restricting the Docker ports to localhost.
+
+## Results at a glance
+From the full run (42 attacks; 33 benign requests repeated 20 times; 120 independent benign requests). Details,
+the coverage experiments and limitations are in [`testbed/eval/README.md`](testbed/eval/README.md#evaluation-results).
+
+| Defense | Attacks prevented | Benign false positives | Independent benign false positives |
+|---|---:|---:|---:|
+| none | 0/42 | 0% | 0% |
+| express-mongo-sanitize | 30/42 | 0% | 0% |
+| Mongoose `sanitizeFilter` | 42/42* | 33.3% | 45.8% |
+| regex filter | 37/42 | 3.0% | 0% |
+| **MQM** | **39/42** | **0%** | **0%** |
+
+\* by breaking legitimate queries: it rejects every `$where` and silently disables the app's own `$regex`.
+MQM's 3 misses are the shape-preserving `regex-pattern` attacks, the limitation stated in the proposal. Latency
+differences between defenses were within run-to-run noise (MQM: at most about 0.3 ms per request).
 
 ## Quick start
 Prerequisite: Docker Desktop installed **and running**.
@@ -41,6 +82,19 @@ Useful commands (copy one line at a time, without any trailing comment):
 
 Without Docker: `cd testbed && npm i && MONGO_URL=mongodb://localhost:27017 npm run seed && npm start`.
 
+### Running the evaluation
+With the stack up (`docker compose up --build -d`; the harness restarts the app itself but does not rebuild it):
+```
+node testbed/eval/harness.js all
+node testbed/eval/extended_eval.js independent
+node testbed/eval/extended_eval.js randomized 5
+python3 testbed/eval/plot_results.py
+python3 testbed/eval/plot_extended.py
+```
+In order: the five-defense comparison plus fixed-order coverage, the independent benign set, randomized coverage
+(50 models, slow), and the figures (needs `matplotlib`). These overwrite `testbed/eval/results/`. See [`testbed/eval/README.md`](testbed/eval/README.md) for what each
+experiment measures.
+
 ## Layout
 ```
 docker-compose.yml        mongo + seed job + vulnerable app
@@ -51,6 +105,11 @@ testbed/
   app/protections/        pluggable defenses chosen by PROTECTION env var
   eval/payloads.js        42 attack payloads + 33 benign requests, each with its own oracle
   eval/traffic.js         traffic generator: sends them, prints JSONL + a summary
+  eval/harness.js         five-defense comparison (prevention, FPR, latency) + fixed-order training coverage
+  eval/extended_eval.js   independent benign set + randomized training coverage
+  eval/independent_payloads.js  120 benign requests never used for training
+  eval/plot_*.py          figures from the CSVs
+  eval/results/           raw JSONL, summary CSV/JSON and figures from the last full run
   seed/seed.js            deterministic reseed (10 users, 26 products)
   smoke-test.sh           normal + attack request for each endpoint
 ```
@@ -160,8 +219,8 @@ One pass over the 5 setups (MQM learned from the full benign pool first):
 nothing for attackers and users alike (the `/browse` false positives).
 
 MQM false positives vs training coverage (delete the model, learn with `--fraction F`, measure the full pool):
-10% -> 9/33, 50% -> 2/33, 100% -> 0/33. Latency is the `ms` field of every line; the harness owner runs that
-properly with `--repeat`.
+10% -> 9/33, 50% -> 2/33, 100% -> 0/33. Latency is the `ms` field of every line; `eval/harness.js` measures it
+over 20 repetitions (see [`testbed/eval/README.md`](testbed/eval/README.md)).
 
 - `protections/regex.js` - 5 WAF-style rules (mongo operator, server-side JS, tautology, quote break, JS comment)
   tested per key and value, not on the request as one JSON string: the quotes `JSON.stringify` adds match
