@@ -1,4 +1,4 @@
-// 100 additional benign requests using the existing seeded database
+// 120 additional benign requests using the existing seeded database
 // each new request will have a predefined expected response
 // this is so we can test MQM's generalization to unseen inputs
 
@@ -184,8 +184,58 @@ for (const category of Object.keys(catalog)) {
   }
 }
 
-if (TEST.length !== 100) {
-  throw new Error('Expected exactly 100 test requests');
+// 20 /browse requests: case-insensitive "name contains" searches within a category,
+// using text never sent in training. Expected rows follow the endpoint's own rule
+// (substring, any case); the terms are plain letters, so regex and text agree.
+const browseTerms = {
+  electronics: ['top', 'MO', 'key'],
+  books: ['ic', 'NOV', 'graph'],
+  clothing: ['hat', 'S', 'ack'],
+  home: ['la', 'CH', 'er']
+};
+const noBrowseMatch = {
+  electronics: 'radio',
+  books: 'atlas',
+  clothing: 'boots',
+  home: 'sofa'
+};
+const inCategory = (category, term) => products
+  .filter(p =>
+    p.category === category &&
+    p.name.toLowerCase().includes(term.toLowerCase())
+  )
+  .map(p => p.name);
+
+for (const [category, terms] of Object.entries(browseTerms)) {
+  for (const name of [...terms, noBrowseMatch[category]]) {
+    TEST.push({
+      name: `new-browse-${category}-${name}`,
+      path: '/browse',
+      query: { category, name },
+      ok: productsMatch(inCategory(category, name))
+    });
+  }
+}
+
+// name left out: the whole category (books is in the training set already)
+for (const category of ['electronics', 'clothing', 'home']) {
+  TEST.push({
+    name: `new-browse-${category}-all`,
+    path: '/browse',
+    query: { category },
+    ok: productsMatch(inCategory(category, ''))
+  });
+}
+
+TEST.push({
+  name: 'new-browse-missing-category',
+  path: '/browse',
+  query: { name: 'chair' },
+  ok: s => s === 400
+});
+
+if (TEST.length !== 120) {
+  throw new Error('Expected exactly 120 test requests');
 }
 
 module.exports = { TEST };

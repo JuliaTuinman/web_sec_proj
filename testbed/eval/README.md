@@ -8,7 +8,7 @@ The automated evaluation compares MQM against the four baseline configurations (
 |---|---|
 | `testbed/eval/harness.js` | Automated five-defense comparison and fixed-order training-coverage experiment. |
 | `testbed/eval/plot_results.py` | Generates figures for the original comparison and coverage experiments. |
-| `testbed/eval/independent_payloads.js` | Defines 100 additional benign requests and their expected responses, separate from the original training workload. |
+| `testbed/eval/independent_payloads.js` | Defines 120 additional benign requests and their expected responses, separate from the original training workload. |
 | `testbed/eval/extended_eval.js` | Runs the independent benign evaluation and randomized training-coverage experiment. |
 | `testbed/eval/plot_extended.py` | Generates figures for the additional experiments and attack-family analysis. |
 | `testbed/eval/results/` | Contains experimental results, summary tables, raw request measurements, and generated figures. |
@@ -40,7 +40,7 @@ The evaluation harness automatically switches protections, recreates the applica
 node testbed/eval/harness.js comparison
 ```
 
-Evaluates all five configurations using 35 malicious requests and 20 repetitions of the original 25 benign requests (500 measured benign requests per defense).
+Evaluates all five configurations using 42 malicious requests and 20 repetitions of the original 33 benign requests (660 measured benign requests per defense).
 
 A warm-up workload is excluded from the latency measurements. MQM is trained on the original benign workload before being switched to enforce mode.
 
@@ -54,6 +54,7 @@ Outputs:
 
 - `comparison.csv`
 - `comparison.json`
+- `attack_families.csv` (prevention per payload family)
 - Per-defense raw JSONL files
 
 Metrics include attack prevention rate, false positive rate, explicit HTTP 403 responses, median and p95 latency, and latency overhead relative to the unprotected configuration.
@@ -90,7 +91,7 @@ python testbed/eval/plot_results.py
 node testbed/eval/extended_eval.js independent
 ```
 
-Evaluates all five defenses on 100 additional benign HTTP requests:
+Evaluates all five defenses on 120 additional benign HTTP requests:
 
 | Endpoint | Requests |
 |---|---:|
@@ -98,10 +99,11 @@ Evaluates all five defenses on 100 additional benign HTTP requests:
 | `/profile` | 15 |
 | `/search` | 35 |
 | `/filter` | 40 |
+| `/browse` | 20 |
 
-The dataset includes successful and unsuccessful authentication, existing and nonexistent users, product searches, missing parameters, and different category and price combinations.
+The dataset includes successful and unsuccessful authentication, existing and nonexistent users, product searches, case-insensitive name searches within a category on `/browse`, missing parameters, and different category and price combinations.
 
-Expected responses are validated against the unprotected application before evaluating the defenses. MQM learns exclusively from the original 25 benign requests, not the additional test dataset.
+Expected responses are validated against the unprotected application before evaluating the defenses. MQM learns exclusively from the original 33 benign requests, not the additional test dataset.
 
 Outputs:
 
@@ -115,11 +117,11 @@ Outputs:
 node testbed/eval/extended_eval.js randomized 5
 ```
 
-Randomly selects training subsets from the original 25 benign requests using reproducible random seeds (1001–1005).
+Randomly selects training subsets from the original 33 benign requests using reproducible random seeds (1001–1005).
 
-For each coverage level from 10% to 100%, five separate models are trained and evaluated against the same independent 100-request benign dataset. Training subsets are nested within each seed, allowing coverage to increase without removing previously selected training requests.
+For each coverage level from 10% to 100%, five separate models are trained and evaluated against the same independent 120-request benign dataset. Training subsets are nested within each seed, allowing coverage to increase without removing previously selected training requests.
 
-The full experiment consists of 50 trained models and 5,000 test request executions.
+The full experiment consists of 50 trained models and 6,000 test request executions.
 
 Outputs:
 
@@ -141,11 +143,12 @@ The original comparison produces one attack JSONL file per defense (`none-attack
 
 Attack outcomes can be grouped using the `family` field:
 
-- `operator`: 26 operator injection cases
+- `operator`: 30 operator injection cases
 - `js`: 7 JavaScript injection cases
 - `js-evasion`: 2 JavaScript signature-evasion cases
+- `regex-pattern`: 3 malicious patterns inside the `$regex` that `/browse` legitimately uses (shape-preserving, expected to get past MQM)
 
-The aggregated results are provided in `results/attack_families.csv`.
+`harness.js comparison` writes the per-family counts to `results/attack_families.csv`.
 
 To generate the extended evaluation figures after completing the experiments:
 
@@ -161,6 +164,8 @@ This generates:
 - `attack_families.png`
 
 ### Evaluation results
+
+> **Out of date:** the numbers below are from the four-endpoint testbed (35 attacks, 25 + 100 benign requests). `/browse` and its payloads have since been added, so rerun every experiment (after `docker compose up --build -d`) and replace this section and the files in `results/`.
 
 MQM prevented all 35 attacks in the original workload and correctly served all 100 additional benign requests after learning six legitimate query structures.
 

@@ -188,6 +188,7 @@ function save(name, rows) {
 // compare the five defense configurations
 async function comparison() {
   const summary = [];
+  const families = [];
 
   for (const defense of defenses) {
     console.log('\nEvaluating ' + defense);
@@ -247,6 +248,22 @@ async function comparison() {
     });
 
     save('comparison', summary);
+
+    // attack prevention per payload family (operator, js, js-evasion, regex-pattern)
+    for (const family of [...new Set(ATTACKS.map(x => x.family))]) {
+      const rows = a.filter(r => r.family === family);
+      const ok = rows.filter(r => r.outcome === 'prevented').length;
+
+      families.push({
+        defense,
+        family,
+        total: rows.length,
+        prevented: ok,
+        prevention_pct: round(pct(ok, rows.length))
+      });
+    }
+
+    save('attack_families', families);
   }
 }
 
