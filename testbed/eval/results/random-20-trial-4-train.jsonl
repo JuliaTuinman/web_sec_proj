@@ -1,5 +1,7 @@
-{"name":"filter-electronics","path":"/filter","status":200,"ms":36.346,"outcome":"served"}
-{"name":"filter-books","path":"/filter","status":200,"ms":7.644,"outcome":"served"}
-{"name":"login-alice","path":"/login","status":200,"ms":21.069,"outcome":"served"}
-{"name":"login-wrong-password","path":"/login","status":401,"ms":2.354,"outcome":"served"}
-{"name":"filter-clothing","path":"/filter","status":200,"ms":6.438,"outcome":"served"}
+{"name":"login-bob","path":"/login","status":200,"ms":44.568,"outcome":"served"}
+{"name":"search-laptop","path":"/search","status":200,"ms":13.114,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":3.819,"outcome":"served"}
+{"name":"browse-electronics-watch","path":"/browse","status":200,"ms":3.476,"outcome":"served"}
+{"name":"login-dave","path":"/login","status":200,"ms":4.052,"outcome":"served"}
+{"name":"search-jacket","path":"/search","status":200,"ms":13.422,"outcome":"served"}
+{"name":"profile-carol","path":"/profile","status":200,"ms":3.291,"outcome":"served"}

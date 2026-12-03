@@ -1,5 +1,7 @@
-{"name":"search-price-text","path":"/search","status":200,"ms":14.532,"outcome":"served"}
-{"name":"search-no-hit","path":"/search","status":200,"ms":3.38,"outcome":"served"}
-{"name":"profile-alice","path":"/profile","status":200,"ms":8.826,"outcome":"served"}
-{"name":"filter-electronics","path":"/filter","status":200,"ms":20.113,"outcome":"served"}
-{"name":"login-alice","path":"/login","status":200,"ms":13.518,"outcome":"served"}
+{"name":"browse-books-all","path":"/browse","status":200,"ms":38.432,"outcome":"served"}
+{"name":"browse-books-book","path":"/browse","status":200,"ms":4.603,"outcome":"served"}
+{"name":"search-price-text","path":"/search","status":200,"ms":5.527,"outcome":"served"}
+{"name":"profile-empty","path":"/profile","status":404,"ms":4.136,"outcome":"served"}
+{"name":"search-url","path":"/search","status":200,"ms":2.289,"outcome":"served"}
+{"name":"login-dave","path":"/login","status":200,"ms":11.784,"outcome":"served"}
+{"name":"browse-no-category","path":"/browse","status":400,"ms":2.052,"outcome":"served"}

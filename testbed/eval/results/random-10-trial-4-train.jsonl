@@ -1,3 +1,4 @@
-{"name":"filter-electronics","path":"/filter","status":200,"ms":19.244,"outcome":"served"}
-{"name":"filter-books","path":"/filter","status":200,"ms":6.97,"outcome":"served"}
-{"name":"login-alice","path":"/login","status":200,"ms":12.241,"outcome":"served"}
+{"name":"login-bob","path":"/login","status":200,"ms":37.422,"outcome":"served"}
+{"name":"search-laptop","path":"/search","status":200,"ms":6.184,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":5.134,"outcome":"served"}
+{"name":"browse-electronics-watch","path":"/browse","status":200,"ms":8.626,"outcome":"served"}

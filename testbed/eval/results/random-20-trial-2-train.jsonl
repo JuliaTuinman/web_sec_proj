@@ -1,5 +1,7 @@
-{"name":"profile-dave","path":"/profile","status":200,"ms":101.564,"outcome":"served"}
-{"name":"login-alice","path":"/login","status":200,"ms":98.254,"outcome":"served"}
-{"name":"profile-empty","path":"/profile","status":404,"ms":95.543,"outcome":"served"}
-{"name":"search-kettle","path":"/search","status":200,"ms":95.724,"outcome":"served"}
-{"name":"search-no-hit","path":"/search","status":200,"ms":2.545,"outcome":"served"}
+{"name":"browse-clothing-jea","path":"/browse","status":200,"ms":40.225,"outcome":"served"}
+{"name":"browse-home-no-hit","path":"/browse","status":200,"ms":4.189,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":17.872,"outcome":"served"}
+{"name":"filter-clothing","path":"/filter","status":200,"ms":13.713,"outcome":"served"}
+{"name":"browse-books-book","path":"/browse","status":200,"ms":2.265,"outcome":"served"}
+{"name":"profile-dave","path":"/profile","status":200,"ms":19.819,"outcome":"served"}
+{"name":"profile-empty","path":"/profile","status":404,"ms":6.827,"outcome":"served"}
