@@ -85,7 +85,7 @@ async function main() {
   const out = [`protection=${health.protection}${health.protection === 'mqm' ? ` mqmMode=${health.mqmMode}` : ''} base=${BASE}`];
   if (attacks.length) {
     out.push(`attacks: ${attacks.length} sent, ${pick('attack', 'prevented').length} prevented (${pct(pick('attack', 'prevented').length, attacks.length)}), ${attacks.filter((r) => r.blocked).length} answered 403`);
-    for (const family of ['operator', 'js', 'js-evasion']) {
+    for (const family of ['operator', 'js', 'js-evasion', 'regex-pattern']) {
       const fam = attacks.filter((r) => r.family === family);
       if (fam.length) out.push(`  ${family}: ${fam.filter((r) => r.outcome === 'prevented').length}/${fam.length} prevented`);
     }
