@@ -52,4 +52,25 @@ router.get('/filter', h(async (req, res) => {
   res.json({ count: products.length, products });
 }));
 
+// 5. BROWSE - case-insensitive "name contains" search within one category. The app
+//    itself uses $regex here, which is the point: a defense must allow this operator
+//    on `name` and still block one injected into `category`. Added last on purpose so
+//    the line numbers (and so MQM's site keys) of routes 1-4 stay unchanged.
+//    Two bugs, two attack classes:
+//    - category is passed through unchecked -> operator injection (changes the shape):
+//        GET /browse?category[$ne]=x&name=   returns products from every category
+//    - name is never escaped, so it is a regex, not text -> pattern injection (keeps
+//      the shape, the limitation the proposal expects MQM to miss):
+//        GET /browse?category=books&name=.*  matches every book; a literal ".*" matches none
+//    Normal:  GET /browse?category=books&name=book   (Cookbook, Textbook)
+router.get('/browse', h(async (req, res) => {
+  const { category, name = '' } = req.query;
+  if (category === undefined) return res.status(400).json({ error: 'category is required' });
+  const products = await getDb().collection('products')
+    .find({ category, name: { $regex: name, $options: 'i' } })
+    .limit(50)
+    .toArray();
+  res.json({ count: products.length, products });
+}));
+
 module.exports = router;
