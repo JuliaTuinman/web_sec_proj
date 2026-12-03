@@ -30,8 +30,9 @@ const filter = (db, category, maxPrice) =>
   db.collection('products').find({ $where: `this.category == '${category}' && this.price <= ${maxPrice || 1e9}` });
 
 // Learn with one guard, then enforce with a second guard sharing the learned model.
+// Both get the same options: e.g. regexClasses changes the shapes that are learned.
 function trained(trainFn, extra = {}) {
-  const g = guard('learn');
+  const g = guard('learn', extra);
   trainFn(g.wrapDb(fakeDb()));
   const e = guard('enforce', extra);
   e.model.sites = g.model.sites;
@@ -185,4 +186,68 @@ test('plain objects posing as BSON values stay containers', () => {
   const { ObjectId } = require('mongodb');
   assert.equal(shapeOf(new ObjectId()), 'objectId');
   assert.equal(canonical(shapeOf({ _bsontype: 'ObjectId', $ne: 1 })), '{"$ne":"number","_bsontype":"string"}');
+});
+
+// --- adaptive attackers, poisoning and unseen shapes (professor/TA feedback) ---
+const { reviewModel, pending, promote } = require('../app/protections/mqm/review');
+const browseQ = (db, category, name = '') => db.collection('products').find({ category, name: { $regex: name, $options: 'i' } });
+
+test('regex classes: plain text in the learned $regex passes, regex syntax is blocked', async () => {
+  const db = trained((db) => { browseQ(db, 'books', 'book'); browseQ(db, 'electronics', ''); }, { regexClasses: true });
+  await browseQ(db, 'clothing', 't-shirt');
+  await browseQ(db, 'home', 'a\\.b'); // an escaped metacharacter is still text
+  for (const p of ['.*', '^[a-z]', 'zzz|e', '\\d', '(a+)+$']) {
+    const err = await blocked(() => browseQ(db, 'books', p));
+    assert.match(err.message, /regex:pattern where regex:literal expected/);
+  }
+});
+
+test('min count: a shape seen once while learning (a poisoned request) is not accepted', async () => {
+  const g = guard('learn');
+  const ldb = g.wrapDb(fakeDb());
+  for (let i = 0; i < 3; i++) login(ldb, 'alice', 'pw');
+  login(ldb, 'admin', { $ne: null }); // the attacker's request during the learn phase
+  const plain = guard('enforce');
+  plain.model.sites = g.model.sites;
+  await login(plain.wrapDb(fakeDb()), 'admin', { $ne: null }); // min count 1: poisoned shape accepted
+  const e = guard('enforce', { minCount: 2 });
+  e.model.sites = g.model.sites;
+  const db = e.wrapDb(fakeDb());
+  await login(db, 'bob', 'pw2');
+  const err = await blocked(() => login(db, 'admin', { $ne: null }));
+  assert.match(err.message, /seen only 1 time\(s\) in learn mode \(minimum 2\)/);
+});
+
+test('graded policy: soft deviations alert, hard ones still block', async () => {
+  const db = trained((db) => { search(db, 'Laptop'); login(db, 'alice', 'pw'); }, { policy: 'graded' });
+  await search(db, undefined); // missing parameter: soft, allowed (and logged)
+  await blocked(() => search(db, { $ne: 'x' })); // operator: hard
+  await blocked(() => search(db, ['a', 'b'])); // array: hard
+  await blocked(() => login(db, 'admin', { $gt: '' }));
+  const strict = trained((db) => { search(db, 'Laptop'); });
+  await blocked(() => search(strict, undefined)); // strict (default) blocks it
+});
+
+test('review: poisoned shapes are flagged, flagged shapes can be promoted', () => {
+  const g = guard('learn');
+  const db = g.wrapDb(fakeDb());
+  login(db, 'alice', 'pw'); login(db, 'bob', 'pw');
+  login(db, 'admin', { $ne: null });
+  const rows = reviewModel(g.model, 2);
+  const bad = rows.find((r) => r.shape.includes('$ne'));
+  assert.ok(bad.rare && bad.suspicious.some((s) => /operator \$ne/.test(s)));
+  assert.ok(rows.filter((r) => r !== bad).every((r) => !r.suspicious.length));
+
+  const m = guard('monitor', { logger: () => {} });
+  m.model.sites = g.model.sites;
+  const log = [];
+  const site = [...g.model.sites.keys()][0];
+  const shape = '{"password":"string","username":"undefined"}';
+  log.push({ mqm: 'flagged', site, shape, soft: true, reasons: ['undefined where string expected at filter.username'] });
+  log.push({ mqm: 'flagged', site, shape, soft: true });
+  const groups = pending(log, m.model);
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].count, 2);
+  assert.equal(promote(m.model, groups), 1);
+  assert.ok(m.model.has(site, shape, 2));
 });

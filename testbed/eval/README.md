@@ -11,9 +11,11 @@ The automated evaluation compares MQM against the four baseline configurations (
 | `testbed/eval/independent_payloads.js` | Defines 120 additional benign requests and their expected responses, separate from the original training workload. |
 | `testbed/eval/extended_eval.js` | Runs the independent benign evaluation and randomized training-coverage experiment. |
 | `testbed/eval/plot_extended.py` | Generates figures for the additional experiments and attack-family analysis. |
+| `testbed/eval/robustness_eval.js` | Runs the experiments added for the proposal feedback: MQM configurations, learn-phase poisoning, and strict vs graded policy under partial training. |
+| `testbed/eval/plot_robustness.py` | Generates figures for the robustness experiments. |
 | `testbed/eval/results/` | Contains experimental results, summary tables, raw request measurements, and generated figures. |
 
-The evaluation scripts reuse the existing `payloads.js` and `traffic.js` files. No changes to the detector or baseline implementations are required.
+The evaluation scripts reuse the existing `payloads.js` and `traffic.js` files. The threat model and the reasoning behind the robustness experiments are in [`docs/threat-model.md`](../../docs/threat-model.md).
 
 ### Prerequisites
 
@@ -58,6 +60,8 @@ Outputs:
 - Per-defense raw JSONL files
 
 Metrics include attack prevention rate, false positive rate, explicit HTTP 403 responses, median and p95 latency, and latency overhead relative to the unprotected configuration.
+
+`comparison.csv` also holds the confusion matrix over distinct requests: `tp` (attacks prevented), `fn` (attacks that succeeded: false negatives), `fp` (benign requests rejected or answered wrongly: false positives) and `tn`, plus `fnr_pct`, `precision`, `recall`, `f1` and `f2`. Each benign request counts once however often it was repeated for latency, as rejected if any repetition was. F2 weighs missed attacks twice as much as false alarms.
 
 Attack prevention is determined by whether the attack achieved its intended outcome, rather than HTTP status alone.
 
@@ -163,6 +167,23 @@ This generates:
 - `shapes_vs_fpr.png`
 - `attack_families.png`
 
+### 6. Robustness experiments (proposal feedback)
+
+Rebuild the app first (`docker compose up --build -d`): these experiments use MQM options (`MQM_POLICY`, `MQM_MIN_COUNT`, `MQM_REGEX_CLASSES`) that older images do not have. Each script checks the settings through `GET /health` and stops with an error if they don't match.
+
+```bash
+node testbed/eval/robustness_eval.js variants
+node testbed/eval/robustness_eval.js poisoning
+node testbed/eval/robustness_eval.js coverage 3
+python testbed/eval/plot_robustness.py
+```
+
+- **`variants`**: learns from the full benign pool, then runs the 42 attacks, the 33 benign requests and the 120 independent ones against five MQM configurations: `strict` (default), `graded`, `monitor` (alert-only), and `strict` and `graded` with regex classes. Records prevention, false positives, alerts and the confusion matrix. Output: `robustness_variants.csv`.
+- **`poisoning`**: learns from 5 passes over the benign traffic with every attack mixed in 0, 1 or 3 times, then enforces with `MQM_MIN_COUNT` 1, 2 and 4. Records prevention, benign rejections, and how many poisoned shapes `review.js` flags. Output: `robustness_poisoning.csv`.
+- **`coverage [trials]`**: learns a random 10% to 100% of the benign traffic (the seeds of the randomized experiment), then serves the 120 independent requests under the strict and graded policies and the 42 attacks under graded. Records false positives (blocked) and alerts (allowed but logged). `monitor_alerts` is what alert-only mode would raise. Output: `robustness_coverage.csv` and `robustness_coverage_trials.csv`. With 3 trials this restarts the app about 90 times (roughly 45 minutes).
+
+MQM's alerts are counted from its log (`testbed/mqm-data/blocked.jsonl`): each testbed request issues at most one query, so the lines a workload adds are its alerts.
+
 ### Evaluation results
 
 All numbers below come from one full run of every experiment on the five-endpoint testbed (42 attacks, 33 benign requests repeated 20 times, and 120 independent benign requests).
@@ -197,6 +218,11 @@ By attack family (`results/attack_families.csv`):
 **Training coverage (fixed order).** MQM's false positive rate on the full benign pool was 27.3% at 10% coverage, 6.1% from 20% to 80%, 3.0% at 90%, and 0% at 100%. The remaining false positives from 20% onward are the two requests that leave out a parameter (`search-empty`, `profile-empty`) and are ordered last. Because the held-out subset shrinks to just these requests, the held-out false positive rate rises with coverage (7.7% at 20%, 33.3% at 90%); the randomized experiment below avoids this artifact.
 
 **Training coverage (randomized).** Across five seeds per level, tested on the 120 independent requests, MQM's mean false positive rate fell from 55.3% at 10% coverage to 34.7% at 20%, 10.0% at 30% and 1.0% at 40%. It stayed at or below 1% from there and reached 0% in all five trials at 100%. Every one of the 15 trials that learned all seven query structures had zero false positives, and no trial that missed a structure did. As in the earlier four-endpoint run, structural coverage matters more than the number of training requests.
+
+**Robustness (proposal feedback).** Full discussion in [`docs/threat-model.md`](../../docs/threat-model.md).
+- **Regex classes:** with `MQM_REGEX_CLASSES=on`, MQM prevented 42/42 attacks, including the 3 `regex-pattern` attacks, with 0 false positives on both benign sets. Its F2 score was 1.0, against 0.942 by default.
+- **Learn-phase poisoning:** one copy of each attack during learning dropped prevention to 0/42. `MQM_MIN_COUNT=4` restored 39/42, or 35/42 when each attack was repeated 3 times. `review.js` flagged all 37 poisoned shapes and one legitimate one.
+- **Graded policy:** under partial training it blocked no legitimate request from 30% coverage on (strict blocked 0.6% to 0.8% there) and never prevented fewer attacks than strict. Below 30%, most false positives come from query sites never seen in training, which both policies block.
 
 **Limitations.** These results show MQM's behavior on this testbed, not comprehensive protection against NoSQL injection. The malicious workload is small (42 attacks on five endpoints), the independent benign requests mostly exercise the same query structures as training, and repeated requests are not counted as additional security test cases. Shape-preserving attacks (`regex-pattern`) bypass MQM by design, and false positives depend on training traffic covering every legitimate query structure.
 

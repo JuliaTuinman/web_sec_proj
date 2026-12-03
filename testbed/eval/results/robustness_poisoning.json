@@ -1,0 +1,101 @@
+[
+  {
+    "attack_repeats_in_learning": 0,
+    "min_count": 1,
+    "learned_shapes": 7,
+    "poisoned_shapes": 0,
+    "prevented": 39,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 0,
+    "review_flagged_clean": 0
+  },
+  {
+    "attack_repeats_in_learning": 0,
+    "min_count": 2,
+    "learned_shapes": 7,
+    "poisoned_shapes": 0,
+    "prevented": 39,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 0,
+    "review_flagged_clean": 0
+  },
+  {
+    "attack_repeats_in_learning": 0,
+    "min_count": 4,
+    "learned_shapes": 7,
+    "poisoned_shapes": 0,
+    "prevented": 39,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 0,
+    "review_flagged_clean": 0
+  },
+  {
+    "attack_repeats_in_learning": 1,
+    "min_count": 1,
+    "learned_shapes": 44,
+    "poisoned_shapes": 37,
+    "prevented": 0,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 37,
+    "review_flagged_clean": 1
+  },
+  {
+    "attack_repeats_in_learning": 1,
+    "min_count": 2,
+    "learned_shapes": 44,
+    "poisoned_shapes": 37,
+    "prevented": 35,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 37,
+    "review_flagged_clean": 1
+  },
+  {
+    "attack_repeats_in_learning": 1,
+    "min_count": 4,
+    "learned_shapes": 44,
+    "poisoned_shapes": 37,
+    "prevented": 39,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 37,
+    "review_flagged_clean": 1
+  },
+  {
+    "attack_repeats_in_learning": 3,
+    "min_count": 1,
+    "learned_shapes": 44,
+    "poisoned_shapes": 37,
+    "prevented": 0,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 37,
+    "review_flagged_clean": 1
+  },
+  {
+    "attack_repeats_in_learning": 3,
+    "min_count": 2,
+    "learned_shapes": 44,
+    "poisoned_shapes": 37,
+    "prevented": 0,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 37,
+    "review_flagged_clean": 1
+  },
+  {
+    "attack_repeats_in_learning": 3,
+    "min_count": 4,
+    "learned_shapes": 44,
+    "poisoned_shapes": 37,
+    "prevented": 35,
+    "attacks": 42,
+    "benign_rejected": 0,
+    "review_flagged_poisoned": 37,
+    "review_flagged_clean": 1
+  }
+]

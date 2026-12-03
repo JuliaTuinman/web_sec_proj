@@ -155,6 +155,31 @@ async function train(fraction, label) {
   await start('mqm', 'enforce');
 }
 
+// Confusion matrix over distinct requests (an attack is a positive, a benign request a
+// negative; repeats of the same benign request count once, as rejected if any repeat was):
+//   TP = attack prevented     FN = attack succeeded   (false negative)
+//   FP = benign rejected      TN = benign served      (false positive)
+// F2 weighs recall (missed attacks) twice as much as precision, as in Islam et al.
+function confusion(attacks, benignRows) {
+  const tp = attacks.filter(r => r.outcome === 'prevented').length;
+  const fn = attacks.length - tp;
+  const byName = new Map();
+  for (const r of benignRows) byName.set(r.name, byName.get(r.name) || r.outcome === 'rejected');
+  const fp = [...byName.values()].filter(Boolean).length;
+  const tn = byName.size - fp;
+  const precision = tp + fp ? tp / (tp + fp) : 0;
+  const recall = tp + fn ? tp / (tp + fn) : 0;
+  const f = b => precision + recall ? (1 + b * b) * precision * recall / (b * b * precision + recall) : 0;
+  return {
+    tp, fn, fp, tn,
+    fnr_pct: round(pct(fn, tp + fn)),
+    precision: round(precision),
+    recall: round(recall),
+    f1: round(f(1)),
+    f2: round(f(2))
+  };
+}
+
 // calculate a latency percentile
 function quantile(rows, q) {
   const xs = rows.map(r => r.ms).sort((a, b) => a - b);
@@ -184,6 +209,8 @@ function save(name, rows) {
 
   console.table(rows);
 }
+
+module.exports = { confusion };
 
 // compare the five defense configurations
 async function comparison() {
@@ -244,7 +271,8 @@ async function comparison() {
       median_ms: median,
       p95_ms: quantile(b, 0.95),
       added_ms: round(median - baseline),
-      overhead_pct: round(pct(median - baseline, baseline))
+      overhead_pct: round(pct(median - baseline, baseline)),
+      ...confusion(a, b)
     });
 
     save('comparison', summary);
@@ -342,7 +370,9 @@ async function main() {
   console.log('Finished. Results: ' + results);
 }
 
-main().catch(e => {
-  console.error(e.message);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch(e => {
+    console.error(e.message);
+    process.exitCode = 1;
+  });
+}

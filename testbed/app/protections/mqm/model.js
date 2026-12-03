@@ -18,27 +18,41 @@ class Model {
     this.sites = new Map(); // site -> Map(canonical -> {shape, count, firstSeen})
   }
 
-  has(site, canon) {
+  // minCount: a shape only counts once it was seen that many times while learning
+  // (MQM_MIN_COUNT). A shape seen fewer times is treated as never learned, so an
+  // attacker who slips a few requests into the learn phase does not get them accepted.
+  has(site, canon, minCount = 1) {
     const s = this.sites.get(site);
-    return !!s && s.has(canon);
+    const e = s && s.get(canon);
+    return !!e && e.count >= minCount;
+  }
+
+  // How often a shape was seen while learning (0 if never).
+  count(site, canon) {
+    const s = this.sites.get(site);
+    const e = s && s.get(canon);
+    return e ? e.count : 0;
   }
 
   hasSite(site) {
     return this.sites.has(site);
   }
 
-  shapesFor(site) {
+  shapesFor(site, minCount = 1) {
     const s = this.sites.get(site);
-    return s ? [...s.values()].map((e) => e.shape) : [];
+    return s ? [...s.values()].filter((e) => e.count >= minCount).map((e) => e.shape) : [];
   }
 
-  // Returns true when the shape is new for this site.
-  learn(site, canon, shape) {
+  // Returns true when the shape is new for this site. `times` adds several sightings at
+  // once (used when promoting reviewed shapes, see review.js); `source` is recorded.
+  learn(site, canon, shape, times = 1, source = null) {
     let s = this.sites.get(site);
     if (!s) this.sites.set(site, (s = new Map()));
     const entry = s.get(canon);
-    if (entry) { entry.count++; return false; }
-    s.set(canon, { shape, count: 1, firstSeen: new Date().toISOString() });
+    if (entry) { entry.count += times; return false; }
+    const e = { shape, count: times, firstSeen: new Date().toISOString() };
+    if (source) e.source = source;
+    s.set(canon, e);
     return true;
   }
 
