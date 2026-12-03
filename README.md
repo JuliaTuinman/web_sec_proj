@@ -36,6 +36,9 @@ Mongoose `sanitizeFilter`, a regex filter, MQM), and the evaluation harness.
   call-site keying, learn/enforce/monitor modes, block explanations, unit and end-to-end tests.
 - **Samson Cournane (attacks and baselines):** the adapted payload set with a per-request oracle, the
   express-mongo-sanitize, Mongoose `sanitizeFilter` and regex-signature baselines, and the benign traffic generator.
+  Offline unit tests for all of it (`test/baselines.test.js`, `test/eval.test.js`): every attack family trips a
+  signature except the disguised ones, the benign look-alikes pass, the oracles never read a 403 as a success, and
+  the traffic generator's `--fraction` and `--repeat` flags behave as documented.
 - **Jonathan Wang (evaluation and reporting):** the automated test harness that switches defenses, trains MQM and
   measures each setup (`eval/harness.js`): attack prevention, false positive rate, median and p95 latency and
   overhead, and the fixed-order training-coverage experiment. The extended evaluation (`eval/extended_eval.js`): an
@@ -112,6 +115,7 @@ testbed/
   eval/results/           raw JSONL, summary CSV/JSON and figures from the last full run
   seed/seed.js            deterministic reseed (10 users, 26 products)
   smoke-test.sh           normal + attack request for each endpoint
+  test/                   offline unit tests (npm test): baselines, payloads, traffic generator, MQM
 ```
 
 ## Endpoints and example attacks
@@ -229,6 +233,17 @@ over 20 repetitions (see [`testbed/eval/README.md`](testbed/eval/README.md)).
   testbed has no ODM. It wraps operators in `$eq` and **throws on a top-level `$where`**, so it stops JS injection
   but also rejects all 5 legitimate `/filter` requests (reported as 403). It also wraps the app's own `$regex` on
   `/browse` in `$eq`, which fails silently (200, no results).
+
+**Tests.** `cd testbed && npm test` runs everything offline, no MongoDB needed. `test/baselines.test.js` checks the
+whole payload set against the regex rules and `sanitizeFilter` (via a fake collection), the oracles against a 403 and
+a 500, and that `benign(F)` is a prefix. `test/eval.test.js` covers the pieces on their own: each of the 5 regex
+rules fires on its target and is checked per key and per value (an operator in a key, a `$where` inside a nested
+array, a 10-deep payload past the depth cap); benign look-alikes such as `$100 Desk Lamp` and `t-shirt` pass while
+the pasted URL is asserted as the one known false positive; express-mongo-sanitize strips `$` and `.` keys from body,
+query and params but leaves `$` inside a value alone; the family counts add up to 42 and every request has an oracle
+that judges the body, not just the status; and `traffic.js` is run as a real child process against a stub HTTP
+server to check its exit codes, that every line is JSON with the documented keys, that `--repeat 3` triples the rows
+and that a smaller `--fraction` is a prefix of a larger one.
 
 ## Seed data
 10 users (`admin`, `alice`, `bob`, ... `ivan`) with plaintext passwords and a `secret` field, and 26 products across
