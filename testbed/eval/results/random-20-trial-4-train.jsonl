@@ -1,0 +1,5 @@
+{"name":"filter-electronics","path":"/filter","status":200,"ms":36.346,"outcome":"served"}
+{"name":"filter-books","path":"/filter","status":200,"ms":7.644,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":21.069,"outcome":"served"}
+{"name":"login-wrong-password","path":"/login","status":401,"ms":2.354,"outcome":"served"}
+{"name":"filter-clothing","path":"/filter","status":200,"ms":6.438,"outcome":"served"}

@@ -1,0 +1,16 @@
+{"kind":"run","base":"http://127.0.0.1:3000","ok":true,"protection":"mqm","mqmMode":"learn","fraction":0.6,"repeat":1,"ts":"2026-12-02T18:39:29.167Z"}
+{"kind":"benign","name":"login-alice","family":null,"path":"/login","status":200,"ms":21.886,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"search-laptop","family":null,"path":"/search","status":200,"ms":20.035,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"profile-alice","family":null,"path":"/profile","status":200,"ms":16.846,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"filter-books","family":null,"path":"/filter","status":200,"ms":21.46,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"login-bob","family":null,"path":"/login","status":200,"ms":3.272,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"search-novel","family":null,"path":"/search","status":200,"ms":2.319,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"profile-bob","family":null,"path":"/profile","status":200,"ms":2.11,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"filter-electronics","family":null,"path":"/filter","status":200,"ms":7.78,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"login-carol","family":null,"path":"/login","status":200,"ms":3.075,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"search-kettle","family":null,"path":"/search","status":200,"ms":2.276,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"profile-carol","family":null,"path":"/profile","status":200,"ms":2.156,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"filter-clothing","family":null,"path":"/filter","status":200,"ms":7.051,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"login-dave","family":null,"path":"/login","status":200,"ms":2.295,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"search-jacket","family":null,"path":"/search","status":200,"ms":1.959,"blocked":false,"outcome":"served"}
+{"kind":"benign","name":"profile-dave","family":null,"path":"/profile","status":200,"ms":1.749,"blocked":false,"outcome":"served"}

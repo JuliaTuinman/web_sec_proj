@@ -1,0 +1,112 @@
+[
+  {
+    "coverage_pct": 10,
+    "training_count": 3,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 2.6,
+    "mean_fpr_pct": 45,
+    "std_fpr_pct": 23.152,
+    "min_fpr_pct": 12,
+    "max_fpr_pct": 75
+  },
+  {
+    "coverage_pct": 20,
+    "training_count": 5,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 3.8,
+    "mean_fpr_pct": 19.2,
+    "std_fpr_pct": 24.222,
+    "min_fpr_pct": 1,
+    "max_fpr_pct": 50
+  },
+  {
+    "coverage_pct": 30,
+    "training_count": 8,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 4.4,
+    "mean_fpr_pct": 1.6,
+    "std_fpr_pct": 0.548,
+    "min_fpr_pct": 1,
+    "max_fpr_pct": 2
+  },
+  {
+    "coverage_pct": 40,
+    "training_count": 10,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 4.4,
+    "mean_fpr_pct": 1.6,
+    "std_fpr_pct": 0.548,
+    "min_fpr_pct": 1,
+    "max_fpr_pct": 2
+  },
+  {
+    "coverage_pct": 50,
+    "training_count": 13,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 4.8,
+    "mean_fpr_pct": 1.2,
+    "std_fpr_pct": 0.837,
+    "min_fpr_pct": 0,
+    "max_fpr_pct": 2
+  },
+  {
+    "coverage_pct": 60,
+    "training_count": 15,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 5,
+    "mean_fpr_pct": 1,
+    "std_fpr_pct": 0.707,
+    "min_fpr_pct": 0,
+    "max_fpr_pct": 2
+  },
+  {
+    "coverage_pct": 70,
+    "training_count": 18,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 5.2,
+    "mean_fpr_pct": 0.8,
+    "std_fpr_pct": 0.837,
+    "min_fpr_pct": 0,
+    "max_fpr_pct": 2
+  },
+  {
+    "coverage_pct": 80,
+    "training_count": 20,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 5.6,
+    "mean_fpr_pct": 0.4,
+    "std_fpr_pct": 0.548,
+    "min_fpr_pct": 0,
+    "max_fpr_pct": 1
+  },
+  {
+    "coverage_pct": 90,
+    "training_count": 23,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 6,
+    "mean_fpr_pct": 0,
+    "std_fpr_pct": 0,
+    "min_fpr_pct": 0,
+    "max_fpr_pct": 0
+  },
+  {
+    "coverage_pct": 100,
+    "training_count": 25,
+    "trials": 5,
+    "test_count_per_trial": 100,
+    "mean_shapes": 6,
+    "mean_fpr_pct": 0,
+    "std_fpr_pct": 0,
+    "min_fpr_pct": 0,
+    "max_fpr_pct": 0
+  }
+]

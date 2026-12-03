@@ -1,0 +1,10 @@
+{"name":"profile-dave","path":"/profile","status":200,"ms":28.971,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":11.821,"outcome":"served"}
+{"name":"profile-empty","path":"/profile","status":404,"ms":21.445,"outcome":"served"}
+{"name":"search-kettle","path":"/search","status":200,"ms":14.378,"outcome":"served"}
+{"name":"search-no-hit","path":"/search","status":200,"ms":2.198,"outcome":"served"}
+{"name":"profile-carol","path":"/profile","status":200,"ms":1.942,"outcome":"served"}
+{"name":"search-price-text","path":"/search","status":200,"ms":1.732,"outcome":"served"}
+{"name":"filter-unknown-category","path":"/filter","status":200,"ms":14.641,"outcome":"served"}
+{"name":"search-laptop","path":"/search","status":200,"ms":2.844,"outcome":"served"}
+{"name":"search-jacket","path":"/search","status":200,"ms":2.271,"outcome":"served"}

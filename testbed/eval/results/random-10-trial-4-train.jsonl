@@ -1,0 +1,3 @@
+{"name":"filter-electronics","path":"/filter","status":200,"ms":19.244,"outcome":"served"}
+{"name":"filter-books","path":"/filter","status":200,"ms":6.97,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":12.241,"outcome":"served"}

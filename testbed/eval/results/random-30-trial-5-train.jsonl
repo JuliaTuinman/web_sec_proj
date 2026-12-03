@@ -1,0 +1,8 @@
+{"name":"search-price-text","path":"/search","status":200,"ms":48.828,"outcome":"served"}
+{"name":"search-no-hit","path":"/search","status":200,"ms":2.555,"outcome":"served"}
+{"name":"profile-alice","path":"/profile","status":200,"ms":20.668,"outcome":"served"}
+{"name":"filter-electronics","path":"/filter","status":200,"ms":23.097,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":24.854,"outcome":"served"}
+{"name":"login-carol","path":"/login","status":200,"ms":3.075,"outcome":"served"}
+{"name":"login-wrong-password","path":"/login","status":401,"ms":2.865,"outcome":"served"}
+{"name":"login-dave","path":"/login","status":200,"ms":2.836,"outcome":"served"}

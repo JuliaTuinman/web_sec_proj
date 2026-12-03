@@ -1,0 +1,15 @@
+{"name":"search-price-text","path":"/search","status":200,"ms":24.024,"outcome":"served"}
+{"name":"search-no-hit","path":"/search","status":200,"ms":2.597,"outcome":"served"}
+{"name":"profile-alice","path":"/profile","status":200,"ms":15.498,"outcome":"served"}
+{"name":"filter-electronics","path":"/filter","status":200,"ms":20.273,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":19.277,"outcome":"served"}
+{"name":"login-carol","path":"/login","status":200,"ms":2.441,"outcome":"served"}
+{"name":"login-wrong-password","path":"/login","status":401,"ms":1.998,"outcome":"served"}
+{"name":"login-dave","path":"/login","status":200,"ms":2.063,"outcome":"served"}
+{"name":"profile-unknown","path":"/profile","status":404,"ms":2.055,"outcome":"served"}
+{"name":"search-kettle","path":"/search","status":200,"ms":2.005,"outcome":"served"}
+{"name":"profile-dave","path":"/profile","status":200,"ms":2.229,"outcome":"served"}
+{"name":"profile-empty","path":"/profile","status":404,"ms":67.772,"outcome":"served"}
+{"name":"login-bob","path":"/login","status":200,"ms":2.822,"outcome":"served"}
+{"name":"login-form-erin","path":"/login","status":200,"ms":2.268,"outcome":"served"}
+{"name":"filter-clothing","path":"/filter","status":200,"ms":6.213,"outcome":"served"}

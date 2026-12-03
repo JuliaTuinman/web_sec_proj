@@ -1,0 +1,13 @@
+{"name":"filter-clothing","path":"/filter","status":200,"ms":22.398,"outcome":"served"}
+{"name":"profile-alice","path":"/profile","status":200,"ms":6.816,"outcome":"served"}
+{"name":"login-carol","path":"/login","status":200,"ms":22.826,"outcome":"served"}
+{"name":"search-jacket","path":"/search","status":200,"ms":7.021,"outcome":"served"}
+{"name":"login-form-erin","path":"/login","status":200,"ms":2.459,"outcome":"served"}
+{"name":"login-wrong-password","path":"/login","status":401,"ms":1.996,"outcome":"served"}
+{"name":"profile-unknown","path":"/profile","status":404,"ms":1.928,"outcome":"served"}
+{"name":"search-price-text","path":"/search","status":200,"ms":1.773,"outcome":"served"}
+{"name":"search-kettle","path":"/search","status":200,"ms":1.928,"outcome":"served"}
+{"name":"login-alice","path":"/login","status":200,"ms":2.097,"outcome":"served"}
+{"name":"profile-bob","path":"/profile","status":200,"ms":1.946,"outcome":"served"}
+{"name":"filter-electronics","path":"/filter","status":200,"ms":5.857,"outcome":"served"}
+{"name":"search-novel","path":"/search","status":200,"ms":1.977,"outcome":"served"}
