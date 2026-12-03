@@ -46,10 +46,10 @@ Without Docker: `cd testbed && npm i && MONGO_URL=mongodb://localhost:27017 npm 
 docker-compose.yml        mongo + seed job + vulnerable app
 testbed/
   app/server.js           Express bootstrap (permissive body/query parsing on purpose)
-  app/routes.js           4 vulnerable endpoints: /login /search /profile /filter
+  app/routes.js           5 vulnerable endpoints: /login /search /profile /filter /browse
   app/db.js               ONE place the DB handle is created -> MQM wraps it here
   app/protections/        pluggable defenses chosen by PROTECTION env var
-  eval/payloads.js        35 attack payloads + 25 benign requests, each with its own oracle
+  eval/payloads.js        42 attack payloads + 33 benign requests, each with its own oracle
   eval/traffic.js         traffic generator: sends them, prints JSONL + a summary
   seed/seed.js            deterministic reseed (10 users, 26 products)
   smoke-test.sh           normal + attack request for each endpoint
@@ -62,9 +62,13 @@ testbed/
 | `GET /search?q=` | `q=Laptop` (1 result) | `q[$regex]=.*` returns all 26 products |
 | `GET /profile?username=` | `username=alice` | `username[$ne]=x` leaks admin's password and secret |
 | `GET /filter?category=&maxPrice=` | `category=books&maxPrice=500` (5 results) | `category=x' \|\| true \|\| 'a&maxPrice=0` (`$where` JS injection) returns everything |
+| `GET /browse?category=&name=` | `category=books&name=book` (Cookbook, Textbook; case-insensitive `$regex` the app itself uses) | `category[$ne]=x&name=` returns every category (operator injection); `category=books&name=.*` matches every book, because `name` is never escaped (pattern injection, same shape) |
 
 Normal query shapes (what MQM should learn): login = `{username: string, password: string}`;
-search = `{name: string}`; profile = `{username: string}`; filter = `{$where: string}` with a text category and a number.
+search = `{name: string}`; profile = `{username: string}`; filter = `{$where: string}` with a text category and a number;
+browse = `{category: string, name: {$regex: string, $options: string}}`. `/browse` is the endpoint that legitimately uses
+an operator: a defense has to allow `$regex` on `name` and still block one injected into `category`. It sits last in
+`routes.js` so the line numbers (MQM site keys) of the other four did not change.
 
 ## MQM detector
 Code: `testbed/app/protections/mqm.js` (entry, reads env) and `testbed/app/protections/mqm/`:
@@ -107,7 +111,8 @@ Notes and limitations:
 - Site keys contain line numbers: **relearn after editing `routes.js`**, or use `MQM_SITE_KEY=collection`.
 - Shapes are exact: a benign request whose shape was never seen in training (e.g. a missing field, a number
   instead of a string) is blocked. That is the false-positive rate the coverage experiment measures.
-- Attacks that keep the shape get through (e.g. a malicious pattern inside a `$regex` the site already uses).
+- Attacks that keep the shape get through, e.g. a malicious pattern inside a `$regex` the site already uses: the
+  3 `regex-pattern` attacks on `/browse` measure this.
 - Not inspected: `insert*` documents, cursor modifiers such as `.sort(userInput)`, regex literals inside `$where`
   (lexed as division, so they can only cause false positives, never misses).
 - Overhead (microbenchmark, M-series Mac): ~9 µs/query with `callsite` keying (mostly stack capture),
@@ -116,19 +121,22 @@ Notes and limitations:
 ## Payloads, baselines and traffic
 `testbed/eval/payloads.js` holds the requests, `testbed/eval/traffic.js` sends them.
 
-35 attacks, adapted from the MongoDB Injection Dataset, PayloadsAllTheThings and NoSQLMap and reduced to the ones that
-exploit this testbed: **all 35 succeed with `PROTECTION=none`**. Plus 25 benign requests over all 4 endpoints (valid
+42 attacks, adapted from the MongoDB Injection Dataset, PayloadsAllTheThings and NoSQLMap and reduced to the ones that
+exploit this testbed: **all 42 succeed with `PROTECTION=none`**. Plus 33 benign requests over all 5 endpoints (valid
 logins, a form login, a wrong password, searches that hit and miss, an unknown user, filters with and without
-`maxPrice`), including text that only looks malicious (a pasted URL, `$100 Desk Lamp`) and two with a parameter left
-out, which have a query shape of their own. Every request carries its own oracle - `succeeded(status, body)` for an
+`maxPrice`, `/browse` name searches within a category, with and without a name, one without a category), including
+text that only looks malicious (a pasted URL, `$100 Desk Lamp`) and two with a parameter left out, which have a query
+shape of their own. The `/browse` oracles check the exact products returned, so a defense that silently breaks the
+app's own `$regex` counts as a false positive. Every request carries its own oracle - `succeeded(status, body)` for an
 attack, `ok(status, body)` for a benign one - because the sanitizer baselines rewrite a query silently (200, no 403),
 so a status code is not enough.
 
 | Family | Count | What it is |
 |---|---|---|
-| `operator` | 26 | injected operators (`$ne`, `$gt`, `$regex`, `$in`, `$exists`, `$not`, ...) on `/login` (JSON and form body), `/search`, `/profile` |
+| `operator` | 30 | injected operators (`$ne`, `$gt`, `$regex`, `$in`, `$exists`, `$not`, ...) on `/login` (JSON and form body), `/search`, `/profile`, and `category` of `/browse` |
 | `js` | 7 | JavaScript injected into the `$where` string of `/filter` (tautology, `return`, a function expression, a regex literal) |
 | `js-evasion` | 2 | the same, written as a ternary: none of the tokens a signature filter looks for |
+| `regex-pattern` | 3 | a malicious pattern (`.*`, `^[a-z]`, `zzz\|e`) inside the `$regex` `/browse` already uses: the query keeps its shape, so MQM is **expected to miss these** (the limitation from the proposal) |
 
 ```
 node testbed/eval/traffic.js benign|attack|all [--base URL] [--fraction 0..1] [--repeat N]
@@ -140,16 +148,19 @@ too, so learning and measuring always use the same traffic.
 
 One pass over the 5 setups (MQM learned from the full benign pool first):
 
-| Setup | Attacks prevented | operator | js | js-evasion | False positives |
-|---|---|---|---|---|---|
-| `none` | 0/35 | 0/26 | 0/7 | 0/2 | 0/25 |
-| `sanitizer` (express-mongo-sanitize) | 26/35 | 26/26 | 0/7 | 0/2 | 0/25 |
-| `sanitizefilter` (Mongoose) | 35/35 | 26/26 | 7/7 | 2/2 | 5/25 - every legitimate `$where` query |
-| `regex` (signatures) | 33/35 | 26/26 | 7/7 | 0/2 | 1/25 - a URL pasted into the search box |
-| `mqm` (enforce) | 35/35 | 26/26 | 7/7 | 2/2 | 0/25 |
+| Setup | Attacks prevented | operator | js | js-evasion | regex-pattern | False positives |
+|---|---|---|---|---|---|---|
+| `none` | 0/42 | 0/30 | 0/7 | 0/2 | 0/3 | 0/33 |
+| `sanitizer` (express-mongo-sanitize) | 30/42 | 30/30 | 0/7 | 0/2 | 0/3 | 0/33 |
+| `sanitizefilter` (Mongoose) | 42/42 | 30/30 | 7/7 | 2/2 | 3/3* | 11/33 - every legitimate `$where` query and every `/browse` search that should find something |
+| `regex` (signatures) | 37/42 | 30/30 | 7/7 | 0/2 | 0/3 | 1/33 - a URL pasted into the search box |
+| `mqm` (enforce) | 39/42 | 30/30 | 7/7 | 2/2 | 0/3 | 0/33 |
+
+\* only because it breaks `/browse` altogether: it wraps the app's own `$regex` in `$eq`, so the search matches
+nothing for attackers and users alike (the `/browse` false positives).
 
 MQM false positives vs training coverage (delete the model, learn with `--fraction F`, measure the full pool):
-10% -> 7/25, 50% -> 2/25, 100% -> 0/25. Latency is the `ms` field of every line; the harness owner runs that
+10% -> 9/33, 50% -> 2/33, 100% -> 0/33. Latency is the `ms` field of every line; the harness owner runs that
 properly with `--repeat`.
 
 - `protections/regex.js` - 5 WAF-style rules (mongo operator, server-side JS, tautology, quote break, JS comment)
@@ -157,11 +168,8 @@ properly with `--repeat`.
   `quote-break` on their own and block everything.
 - `protections/sanitizefilter.js` - Mongoose's `sanitizeFilter` applied to each filter at the driver level, since the
   testbed has no ODM. It wraps operators in `$eq` and **throws on a top-level `$where`**, so it stops JS injection
-  but also rejects all 5 legitimate `/filter` requests (reported as 403).
-
-Known gap: no endpoint accepts an operator the app itself uses (the proposal's search that legitimately uses
-`$regex`), so the HTTP filters' false-positive rates are a lower bound and MQM's "precise, not blanket" claim only
-shows in `npm test`. Needs one more endpoint in `routes.js`, benign requests for it, and a relearn.
+  but also rejects all 5 legitimate `/filter` requests (reported as 403). It also wraps the app's own `$regex` on
+  `/browse` in `$eq`, which fails silently (200, no results).
 
 ## Seed data
 10 users (`admin`, `alice`, `bob`, ... `ivan`) with plaintext passwords and a `secret` field, and 26 products across

@@ -165,22 +165,39 @@ This generates:
 
 ### Evaluation results
 
-> **Out of date:** the numbers below are from the four-endpoint testbed (35 attacks, 25 + 100 benign requests). `/browse` and its payloads have since been added, so rerun every experiment (after `docker compose up --build -d`) and replace this section and the files in `results/`.
+All numbers below come from one full run of every experiment on the five-endpoint testbed (42 attacks, 33 benign requests repeated 20 times, and 120 independent benign requests).
 
-MQM prevented all 35 attacks in the original workload and correctly served all 100 additional benign requests after learning six legitimate query structures.
+**Detection and false positives.** MQM prevented 39 of the 42 attacks and served every benign request in both workloads after learning seven query structures.
 
 | Defense | Attack prevention | Original benign FPR | Independent benign FPR |
 |---|---:|---:|---:|
-| None | 0% | 0% | 0% |
-| Sanitizer | 74.29% | 0% | 0% |
-| sanitizeFilter | 100% | 20% | 40% |
-| Regex | 94.29% | 4% | 0% |
-| MQM | 100% | 0% | 0% |
+| None | 0/42 (0%) | 0% | 0% |
+| Sanitizer | 30/42 (71.4%) | 0% | 0% |
+| sanitizeFilter | 42/42 (100%) | 33.3% | 45.8% |
+| Regex | 37/42 (88.1%) | 3.0% | 0% |
+| MQM | 39/42 (92.9%) | 0% | 0% |
 
-MQM's measured median end-to-end latency was 1.765 ms, compared to 1.736 ms without protection (approximately 1.67% observed overhead). Latency measurements are specific to the evaluation environment and may vary between runs.
+By attack family (`results/attack_families.csv`):
 
-In the randomized coverage experiment, MQM's mean false positive rate decreased from 45% with 10% training coverage to 1.6% with 30% coverage. All five trials achieved zero false positives at 90% and 100% coverage. All 17 trials that learned the complete set of six query structures achieved zero false positives, suggesting that structural coverage is more important than training volume alone.
+| Defense | operator (30) | js (7) | js-evasion (2) | regex-pattern (3) |
+|---|---:|---:|---:|---:|
+| None | 0 | 0 | 0 | 0 |
+| Sanitizer | 30 | 0 | 0 | 0 |
+| sanitizeFilter | 30 | 7 | 2 | 3 |
+| Regex | 30 | 7 | 0 | 0 |
+| MQM | 30 | 7 | 2 | 0 |
 
-These results demonstrate MQM's effectiveness on the current testbed, rather than comprehensive protection against all NoSQL injections. The malicious workload remains small, the application contains only four endpoints, and the independent benign requests primarily exercise the same underlying query structures. Repeated requests are not treated as additional unique security test cases.
+- **MQM** stopped every attack that changes the structure of a query, including the two `js-evasion` attacks that the signature filter missed. It allowed the `$regex` that `/browse` legitimately uses while blocking all four operators injected into `category`. The three attacks it missed are the `regex-pattern` family: a malicious pattern inside the learned `$regex` keeps the query's shape, which is the limitation stated in the proposal.
+- **sanitizeFilter** prevented everything only by breaking legitimate functionality. It rejected every `/filter` request (`$where`) with a 403 and wrapped the app's own `$regex` in `$eq`, so `/browse` searches silently returned nothing. Its "prevention" of the `regex-pattern` attacks is a side effect of that breakage. On the independent set, its 55 false positives are all 40 `/filter` requests plus 15 of the 20 `/browse` requests; the other 5 expected an empty result or a 400 anyway.
+- **Regex filter** missed the ternary-based `js-evasion` attacks and all `regex-pattern` attacks, which contain no signature tokens, and blocked one benign search containing a URL.
+- **Sanitizer** (express-mongo-sanitize) stopped every operator injection but nothing hidden inside strings: all `$where` JavaScript and all regex patterns got through.
+
+**Latency.** Median end-to-end latency over 660 benign requests per defense was 1.10 ms without protection, 1.35 ms with the sanitizer, 0.94 ms with sanitizeFilter, 2.74 ms with the regex filter and 1.39 ms with MQM. These differences are within run-to-run noise rather than a measured cost. sanitizeFilter appears faster only because a third of its requests are rejected before reaching the database. The regex filter's 41.8 ms p95 is an outlier. Across six runs of the comparison so far, MQM's overhead ranged from +1.7% to +27%, never more than about 0.3 ms. A precise overhead figure would need repeated runs in randomized order.
+
+**Training coverage (fixed order).** MQM's false positive rate on the full benign pool was 27.3% at 10% coverage, 6.1% from 20% to 80%, 3.0% at 90%, and 0% at 100%. The remaining false positives from 20% onward are the two requests that leave out a parameter (`search-empty`, `profile-empty`) and are ordered last. Because the held-out subset shrinks to just these requests, the held-out false positive rate rises with coverage (7.7% at 20%, 33.3% at 90%); the randomized experiment below avoids this artifact.
+
+**Training coverage (randomized).** Across five seeds per level, tested on the 120 independent requests, MQM's mean false positive rate fell from 55.3% at 10% coverage to 34.7% at 20%, 10.0% at 30% and 1.0% at 40%. It stayed at or below 1% from there and reached 0% in all five trials at 100%. Every one of the 15 trials that learned all seven query structures had zero false positives, and no trial that missed a structure did. As in the earlier four-endpoint run, structural coverage matters more than the number of training requests.
+
+**Limitations.** These results show MQM's behavior on this testbed, not comprehensive protection against NoSQL injection. The malicious workload is small (42 attacks on five endpoints), the independent benign requests mostly exercise the same query structures as training, and repeated requests are not counted as additional security test cases. Shape-preserving attacks (`regex-pattern`) bypass MQM by design, and false positives depend on training traffic covering every legitimate query structure.
 
 The full experimental data and figures are available in `testbed/eval/results/`.

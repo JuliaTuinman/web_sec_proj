@@ -1,4 +1,4 @@
-// The 4 intentionally vulnerable endpoints. Each passes user input straight into a query.
+// The 5 intentionally vulnerable endpoints. Each passes user input straight into a query.
 const express = require('express');
 const { getDb } = require('./db');
 const router = express.Router();
