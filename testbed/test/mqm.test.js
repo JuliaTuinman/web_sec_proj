@@ -25,6 +25,7 @@ function guard(mode, extra = {}) {
 // Same site, as the routes do it: one line per query.
 const login = (db, username, password) => db.collection('users').findOne({ username, password });
 const search = (db, q) => db.collection('products').find({ name: q });
+const browse = (db, category, name = '') => db.collection('products').find({ category, name: { $regex: name, $options: 'i' } });
 const filter = (db, category, maxPrice) =>
   db.collection('products').find({ $where: `this.category == '${category}' && this.price <= ${maxPrice || 1e9}` });
 
@@ -92,6 +93,21 @@ test('operators the app itself uses stay allowed (precise, not blanket)', async 
   regexSearch(db, 'desk'); // legitimate $regex, new pattern: allowed
   const err = await blocked(() => regexSearch(db, 'x', { $or: [{ role: 'admin' }] }));
   assert.match(err.message, /new operator \$or/);
+});
+
+test('browse: the app\'s $regex stays allowed, an operator in category is blocked', async () => {
+  const db = trained((db) => { browse(db, 'books', 'book'); browse(db, 'electronics'); });
+  await browse(db, 'clothing', 't-shirt'); // unseen values, same shape
+  const err = await blocked(() => browse(db, { $ne: 'zzz' }));
+  assert.match(err.message, /new operator \$ne at filter\.category/);
+  await blocked(() => browse(db, { $regex: '.' })); // $regex where the app never put one
+  await blocked(() => browse(db, 'books', { $ne: 'x' })); // object inside the app's $regex
+});
+
+test('browse: a malicious pattern inside the learned $regex keeps the shape (known limitation)', async () => {
+  const db = trained((db) => { browse(db, 'books', 'book'); });
+  await browse(db, 'books', '.*'); // passes: MQM checks structure, not regex contents
+  await browse(db, 'home', 'zzz|e');
 });
 
 test('sites are keyed by call site: same collection+method on another line is separate', async () => {

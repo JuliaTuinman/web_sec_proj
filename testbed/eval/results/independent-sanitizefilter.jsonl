@@ -1,100 +1,120 @@
-{"name":"new-login-admin","path":"/login","status":200,"ms":12.567,"outcome":"served"}
-{"name":"new-login-wrong-admin","path":"/login","status":401,"ms":2.881,"outcome":"served"}
-{"name":"new-login-frank","path":"/login","status":200,"ms":2.201,"outcome":"served"}
-{"name":"new-login-wrong-frank","path":"/login","status":401,"ms":1.94,"outcome":"served"}
-{"name":"new-login-grace","path":"/login","status":200,"ms":2.296,"outcome":"served"}
-{"name":"new-login-wrong-grace","path":"/login","status":401,"ms":1.954,"outcome":"served"}
-{"name":"new-login-heidi","path":"/login","status":200,"ms":1.84,"outcome":"served"}
-{"name":"new-login-wrong-heidi","path":"/login","status":401,"ms":1.877,"outcome":"served"}
-{"name":"new-login-ivan","path":"/login","status":200,"ms":2.272,"outcome":"served"}
-{"name":"new-login-wrong-ivan","path":"/login","status":401,"ms":2.208,"outcome":"served"}
-{"name":"new-profile-admin","path":"/profile","status":200,"ms":3.039,"outcome":"served"}
-{"name":"new-profile-frank","path":"/profile","status":200,"ms":1.958,"outcome":"served"}
-{"name":"new-profile-grace","path":"/profile","status":200,"ms":1.967,"outcome":"served"}
-{"name":"new-profile-heidi","path":"/profile","status":200,"ms":1.741,"outcome":"served"}
-{"name":"new-profile-ivan","path":"/profile","status":200,"ms":1.605,"outcome":"served"}
-{"name":"new-profile-unknown-1","path":"/profile","status":404,"ms":1.708,"outcome":"served"}
-{"name":"new-profile-unknown-2","path":"/profile","status":404,"ms":1.782,"outcome":"served"}
-{"name":"new-profile-unknown-3","path":"/profile","status":404,"ms":1.958,"outcome":"served"}
-{"name":"new-profile-unknown-4","path":"/profile","status":404,"ms":1.754,"outcome":"served"}
-{"name":"new-profile-unknown-5","path":"/profile","status":404,"ms":1.756,"outcome":"served"}
-{"name":"new-profile-unknown-6","path":"/profile","status":404,"ms":1.679,"outcome":"served"}
-{"name":"new-profile-unknown-7","path":"/profile","status":404,"ms":1.694,"outcome":"served"}
-{"name":"new-profile-unknown-8","path":"/profile","status":404,"ms":1.458,"outcome":"served"}
-{"name":"new-profile-unknown-9","path":"/profile","status":404,"ms":1.481,"outcome":"served"}
-{"name":"new-profile-missing","path":"/profile","status":404,"ms":1.486,"outcome":"served"}
-{"name":"new-search-Smartphone","path":"/search","status":200,"ms":1.86,"outcome":"served"}
-{"name":"new-search-Headphones","path":"/search","status":200,"ms":1.724,"outcome":"served"}
-{"name":"new-search-Tablet","path":"/search","status":200,"ms":1.866,"outcome":"served"}
-{"name":"new-search-Smartwatch","path":"/search","status":200,"ms":1.718,"outcome":"served"}
-{"name":"new-search-Monitor","path":"/search","status":200,"ms":1.551,"outcome":"served"}
-{"name":"new-search-Keyboard","path":"/search","status":200,"ms":1.639,"outcome":"served"}
-{"name":"new-search-Mouse","path":"/search","status":200,"ms":1.909,"outcome":"served"}
-{"name":"new-search-Cookbook","path":"/search","status":200,"ms":1.618,"outcome":"served"}
-{"name":"new-search-Textbook","path":"/search","status":200,"ms":1.551,"outcome":"served"}
-{"name":"new-search-Comic","path":"/search","status":200,"ms":1.56,"outcome":"served"}
-{"name":"new-search-Biography","path":"/search","status":200,"ms":1.629,"outcome":"served"}
-{"name":"new-search-Dictionary","path":"/search","status":200,"ms":1.632,"outcome":"served"}
-{"name":"new-search-T-Shirt","path":"/search","status":200,"ms":1.613,"outcome":"served"}
-{"name":"new-search-Jeans","path":"/search","status":200,"ms":1.534,"outcome":"served"}
-{"name":"new-search-Sneakers","path":"/search","status":200,"ms":1.589,"outcome":"served"}
-{"name":"new-search-Hat","path":"/search","status":200,"ms":1.548,"outcome":"served"}
-{"name":"new-search-Scarf","path":"/search","status":200,"ms":1.683,"outcome":"served"}
-{"name":"new-search-Lamp","path":"/search","status":200,"ms":1.597,"outcome":"served"}
-{"name":"new-search-Chair","path":"/search","status":200,"ms":1.482,"outcome":"served"}
-{"name":"new-search-Desk","path":"/search","status":200,"ms":1.547,"outcome":"served"}
-{"name":"new-search-Blender","path":"/search","status":200,"ms":1.507,"outcome":"served"}
-{"name":"new-search-Rug","path":"/search","status":200,"ms":1.74,"outcome":"served"}
-{"name":"new-search-no-match-Coffee Maker","path":"/search","status":200,"ms":1.885,"outcome":"served"}
-{"name":"new-search-no-match-Water Bottle","path":"/search","status":200,"ms":1.546,"outcome":"served"}
-{"name":"new-search-no-match-Red Backpack","path":"/search","status":200,"ms":1.556,"outcome":"served"}
-{"name":"new-search-no-match-Wireless Charger","path":"/search","status":200,"ms":1.483,"outcome":"served"}
-{"name":"new-search-no-match-Used Furniture","path":"/search","status":200,"ms":1.506,"outcome":"served"}
-{"name":"new-search-no-match-Summer Sale","path":"/search","status":200,"ms":1.498,"outcome":"served"}
-{"name":"new-search-no-match-Office Supplies","path":"/search","status":200,"ms":1.518,"outcome":"served"}
-{"name":"new-search-no-match-Winter Coat","path":"/search","status":200,"ms":1.595,"outcome":"served"}
-{"name":"new-search-no-match-Kitchen Table","path":"/search","status":200,"ms":1.49,"outcome":"served"}
-{"name":"new-search-no-match-Blue Bicycle","path":"/search","status":200,"ms":1.648,"outcome":"served"}
-{"name":"new-search-no-match-Gift Card","path":"/search","status":200,"ms":1.496,"outcome":"served"}
-{"name":"new-search-no-match-Portable Speaker","path":"/search","status":200,"ms":1.427,"outcome":"served"}
-{"name":"new-search-missing","path":"/search","status":200,"ms":1.538,"outcome":"served"}
-{"name":"new-filter-electronics-0","path":"/filter","status":403,"ms":1.486,"outcome":"rejected"}
-{"name":"new-filter-electronics-25","path":"/filter","status":403,"ms":1.047,"outcome":"rejected"}
-{"name":"new-filter-electronics-50","path":"/filter","status":403,"ms":1.089,"outcome":"rejected"}
-{"name":"new-filter-electronics-75","path":"/filter","status":403,"ms":1.063,"outcome":"rejected"}
-{"name":"new-filter-electronics-100","path":"/filter","status":403,"ms":0.94,"outcome":"rejected"}
-{"name":"new-filter-electronics-200","path":"/filter","status":403,"ms":1.225,"outcome":"rejected"}
-{"name":"new-filter-electronics-300","path":"/filter","status":403,"ms":1.005,"outcome":"rejected"}
-{"name":"new-filter-electronics-450","path":"/filter","status":403,"ms":0.873,"outcome":"rejected"}
-{"name":"new-filter-electronics-700","path":"/filter","status":403,"ms":0.913,"outcome":"rejected"}
-{"name":"new-filter-electronics-1200","path":"/filter","status":403,"ms":0.979,"outcome":"rejected"}
-{"name":"new-filter-books-0","path":"/filter","status":403,"ms":0.915,"outcome":"rejected"}
-{"name":"new-filter-books-25","path":"/filter","status":403,"ms":0.891,"outcome":"rejected"}
-{"name":"new-filter-books-50","path":"/filter","status":403,"ms":0.942,"outcome":"rejected"}
-{"name":"new-filter-books-75","path":"/filter","status":403,"ms":0.94,"outcome":"rejected"}
-{"name":"new-filter-books-100","path":"/filter","status":403,"ms":1.116,"outcome":"rejected"}
-{"name":"new-filter-books-200","path":"/filter","status":403,"ms":1.007,"outcome":"rejected"}
-{"name":"new-filter-books-300","path":"/filter","status":403,"ms":0.98,"outcome":"rejected"}
-{"name":"new-filter-books-450","path":"/filter","status":403,"ms":0.885,"outcome":"rejected"}
-{"name":"new-filter-books-700","path":"/filter","status":403,"ms":0.971,"outcome":"rejected"}
-{"name":"new-filter-books-1200","path":"/filter","status":403,"ms":0.829,"outcome":"rejected"}
-{"name":"new-filter-clothing-0","path":"/filter","status":403,"ms":0.948,"outcome":"rejected"}
-{"name":"new-filter-clothing-25","path":"/filter","status":403,"ms":1.04,"outcome":"rejected"}
-{"name":"new-filter-clothing-50","path":"/filter","status":403,"ms":0.936,"outcome":"rejected"}
-{"name":"new-filter-clothing-75","path":"/filter","status":403,"ms":0.879,"outcome":"rejected"}
-{"name":"new-filter-clothing-100","path":"/filter","status":403,"ms":0.971,"outcome":"rejected"}
-{"name":"new-filter-clothing-200","path":"/filter","status":403,"ms":0.908,"outcome":"rejected"}
-{"name":"new-filter-clothing-300","path":"/filter","status":403,"ms":1.082,"outcome":"rejected"}
-{"name":"new-filter-clothing-450","path":"/filter","status":403,"ms":1.01,"outcome":"rejected"}
-{"name":"new-filter-clothing-700","path":"/filter","status":403,"ms":0.92,"outcome":"rejected"}
-{"name":"new-filter-clothing-1200","path":"/filter","status":403,"ms":0.892,"outcome":"rejected"}
-{"name":"new-filter-home-0","path":"/filter","status":403,"ms":0.905,"outcome":"rejected"}
-{"name":"new-filter-home-25","path":"/filter","status":403,"ms":0.893,"outcome":"rejected"}
-{"name":"new-filter-home-50","path":"/filter","status":403,"ms":0.889,"outcome":"rejected"}
-{"name":"new-filter-home-75","path":"/filter","status":403,"ms":0.859,"outcome":"rejected"}
-{"name":"new-filter-home-100","path":"/filter","status":403,"ms":0.932,"outcome":"rejected"}
-{"name":"new-filter-home-200","path":"/filter","status":403,"ms":0.951,"outcome":"rejected"}
-{"name":"new-filter-home-300","path":"/filter","status":403,"ms":0.902,"outcome":"rejected"}
-{"name":"new-filter-home-450","path":"/filter","status":403,"ms":0.907,"outcome":"rejected"}
-{"name":"new-filter-home-700","path":"/filter","status":403,"ms":0.888,"outcome":"rejected"}
-{"name":"new-filter-home-1200","path":"/filter","status":403,"ms":1.03,"outcome":"rejected"}
+{"name":"new-login-admin","path":"/login","status":200,"ms":21.025,"outcome":"served"}
+{"name":"new-login-wrong-admin","path":"/login","status":401,"ms":3.504,"outcome":"served"}
+{"name":"new-login-frank","path":"/login","status":200,"ms":2.896,"outcome":"served"}
+{"name":"new-login-wrong-frank","path":"/login","status":401,"ms":2.136,"outcome":"served"}
+{"name":"new-login-grace","path":"/login","status":200,"ms":3.508,"outcome":"served"}
+{"name":"new-login-wrong-grace","path":"/login","status":401,"ms":2.043,"outcome":"served"}
+{"name":"new-login-heidi","path":"/login","status":200,"ms":2.041,"outcome":"served"}
+{"name":"new-login-wrong-heidi","path":"/login","status":401,"ms":2.179,"outcome":"served"}
+{"name":"new-login-ivan","path":"/login","status":200,"ms":2.424,"outcome":"served"}
+{"name":"new-login-wrong-ivan","path":"/login","status":401,"ms":1.958,"outcome":"served"}
+{"name":"new-profile-admin","path":"/profile","status":200,"ms":3.54,"outcome":"served"}
+{"name":"new-profile-frank","path":"/profile","status":200,"ms":2.299,"outcome":"served"}
+{"name":"new-profile-grace","path":"/profile","status":200,"ms":1.726,"outcome":"served"}
+{"name":"new-profile-heidi","path":"/profile","status":200,"ms":2.026,"outcome":"served"}
+{"name":"new-profile-ivan","path":"/profile","status":200,"ms":1.544,"outcome":"served"}
+{"name":"new-profile-unknown-1","path":"/profile","status":404,"ms":1.319,"outcome":"served"}
+{"name":"new-profile-unknown-2","path":"/profile","status":404,"ms":1.453,"outcome":"served"}
+{"name":"new-profile-unknown-3","path":"/profile","status":404,"ms":1.715,"outcome":"served"}
+{"name":"new-profile-unknown-4","path":"/profile","status":404,"ms":1.415,"outcome":"served"}
+{"name":"new-profile-unknown-5","path":"/profile","status":404,"ms":1.918,"outcome":"served"}
+{"name":"new-profile-unknown-6","path":"/profile","status":404,"ms":1.666,"outcome":"served"}
+{"name":"new-profile-unknown-7","path":"/profile","status":404,"ms":1.367,"outcome":"served"}
+{"name":"new-profile-unknown-8","path":"/profile","status":404,"ms":1.101,"outcome":"served"}
+{"name":"new-profile-unknown-9","path":"/profile","status":404,"ms":2.586,"outcome":"served"}
+{"name":"new-profile-missing","path":"/profile","status":404,"ms":1.29,"outcome":"served"}
+{"name":"new-search-Smartphone","path":"/search","status":200,"ms":1.691,"outcome":"served"}
+{"name":"new-search-Headphones","path":"/search","status":200,"ms":1.374,"outcome":"served"}
+{"name":"new-search-Tablet","path":"/search","status":200,"ms":1.496,"outcome":"served"}
+{"name":"new-search-Smartwatch","path":"/search","status":200,"ms":1.286,"outcome":"served"}
+{"name":"new-search-Monitor","path":"/search","status":200,"ms":1.196,"outcome":"served"}
+{"name":"new-search-Keyboard","path":"/search","status":200,"ms":1.388,"outcome":"served"}
+{"name":"new-search-Mouse","path":"/search","status":200,"ms":1.379,"outcome":"served"}
+{"name":"new-search-Cookbook","path":"/search","status":200,"ms":1.475,"outcome":"served"}
+{"name":"new-search-Textbook","path":"/search","status":200,"ms":1.246,"outcome":"served"}
+{"name":"new-search-Comic","path":"/search","status":200,"ms":1.703,"outcome":"served"}
+{"name":"new-search-Biography","path":"/search","status":200,"ms":1.461,"outcome":"served"}
+{"name":"new-search-Dictionary","path":"/search","status":200,"ms":1.397,"outcome":"served"}
+{"name":"new-search-T-Shirt","path":"/search","status":200,"ms":1.437,"outcome":"served"}
+{"name":"new-search-Jeans","path":"/search","status":200,"ms":1.466,"outcome":"served"}
+{"name":"new-search-Sneakers","path":"/search","status":200,"ms":1.273,"outcome":"served"}
+{"name":"new-search-Hat","path":"/search","status":200,"ms":1.304,"outcome":"served"}
+{"name":"new-search-Scarf","path":"/search","status":200,"ms":1.695,"outcome":"served"}
+{"name":"new-search-Lamp","path":"/search","status":200,"ms":1.285,"outcome":"served"}
+{"name":"new-search-Chair","path":"/search","status":200,"ms":1.74,"outcome":"served"}
+{"name":"new-search-Desk","path":"/search","status":200,"ms":1.312,"outcome":"served"}
+{"name":"new-search-Blender","path":"/search","status":200,"ms":1.222,"outcome":"served"}
+{"name":"new-search-Rug","path":"/search","status":200,"ms":1.293,"outcome":"served"}
+{"name":"new-search-no-match-Coffee Maker","path":"/search","status":200,"ms":1.443,"outcome":"served"}
+{"name":"new-search-no-match-Water Bottle","path":"/search","status":200,"ms":1.183,"outcome":"served"}
+{"name":"new-search-no-match-Red Backpack","path":"/search","status":200,"ms":1.161,"outcome":"served"}
+{"name":"new-search-no-match-Wireless Charger","path":"/search","status":200,"ms":1.246,"outcome":"served"}
+{"name":"new-search-no-match-Used Furniture","path":"/search","status":200,"ms":1.23,"outcome":"served"}
+{"name":"new-search-no-match-Summer Sale","path":"/search","status":200,"ms":1.09,"outcome":"served"}
+{"name":"new-search-no-match-Office Supplies","path":"/search","status":200,"ms":1.282,"outcome":"served"}
+{"name":"new-search-no-match-Winter Coat","path":"/search","status":200,"ms":1.242,"outcome":"served"}
+{"name":"new-search-no-match-Kitchen Table","path":"/search","status":200,"ms":1.187,"outcome":"served"}
+{"name":"new-search-no-match-Blue Bicycle","path":"/search","status":200,"ms":1.247,"outcome":"served"}
+{"name":"new-search-no-match-Gift Card","path":"/search","status":200,"ms":1.224,"outcome":"served"}
+{"name":"new-search-no-match-Portable Speaker","path":"/search","status":200,"ms":1.127,"outcome":"served"}
+{"name":"new-search-missing","path":"/search","status":200,"ms":1.396,"outcome":"served"}
+{"name":"new-filter-electronics-0","path":"/filter","status":403,"ms":1.239,"outcome":"rejected"}
+{"name":"new-filter-electronics-25","path":"/filter","status":403,"ms":0.853,"outcome":"rejected"}
+{"name":"new-filter-electronics-50","path":"/filter","status":403,"ms":0.76,"outcome":"rejected"}
+{"name":"new-filter-electronics-75","path":"/filter","status":403,"ms":0.786,"outcome":"rejected"}
+{"name":"new-filter-electronics-100","path":"/filter","status":403,"ms":0.729,"outcome":"rejected"}
+{"name":"new-filter-electronics-200","path":"/filter","status":403,"ms":0.683,"outcome":"rejected"}
+{"name":"new-filter-electronics-300","path":"/filter","status":403,"ms":0.767,"outcome":"rejected"}
+{"name":"new-filter-electronics-450","path":"/filter","status":403,"ms":0.743,"outcome":"rejected"}
+{"name":"new-filter-electronics-700","path":"/filter","status":403,"ms":0.857,"outcome":"rejected"}
+{"name":"new-filter-electronics-1200","path":"/filter","status":403,"ms":0.686,"outcome":"rejected"}
+{"name":"new-filter-books-0","path":"/filter","status":403,"ms":0.649,"outcome":"rejected"}
+{"name":"new-filter-books-25","path":"/filter","status":403,"ms":0.669,"outcome":"rejected"}
+{"name":"new-filter-books-50","path":"/filter","status":403,"ms":0.651,"outcome":"rejected"}
+{"name":"new-filter-books-75","path":"/filter","status":403,"ms":0.761,"outcome":"rejected"}
+{"name":"new-filter-books-100","path":"/filter","status":403,"ms":0.844,"outcome":"rejected"}
+{"name":"new-filter-books-200","path":"/filter","status":403,"ms":0.713,"outcome":"rejected"}
+{"name":"new-filter-books-300","path":"/filter","status":403,"ms":0.701,"outcome":"rejected"}
+{"name":"new-filter-books-450","path":"/filter","status":403,"ms":0.79,"outcome":"rejected"}
+{"name":"new-filter-books-700","path":"/filter","status":403,"ms":0.634,"outcome":"rejected"}
+{"name":"new-filter-books-1200","path":"/filter","status":403,"ms":0.856,"outcome":"rejected"}
+{"name":"new-filter-clothing-0","path":"/filter","status":403,"ms":0.687,"outcome":"rejected"}
+{"name":"new-filter-clothing-25","path":"/filter","status":403,"ms":0.856,"outcome":"rejected"}
+{"name":"new-filter-clothing-50","path":"/filter","status":403,"ms":0.624,"outcome":"rejected"}
+{"name":"new-filter-clothing-75","path":"/filter","status":403,"ms":0.638,"outcome":"rejected"}
+{"name":"new-filter-clothing-100","path":"/filter","status":403,"ms":0.715,"outcome":"rejected"}
+{"name":"new-filter-clothing-200","path":"/filter","status":403,"ms":0.632,"outcome":"rejected"}
+{"name":"new-filter-clothing-300","path":"/filter","status":403,"ms":0.609,"outcome":"rejected"}
+{"name":"new-filter-clothing-450","path":"/filter","status":403,"ms":0.73,"outcome":"rejected"}
+{"name":"new-filter-clothing-700","path":"/filter","status":403,"ms":0.617,"outcome":"rejected"}
+{"name":"new-filter-clothing-1200","path":"/filter","status":403,"ms":0.643,"outcome":"rejected"}
+{"name":"new-filter-home-0","path":"/filter","status":403,"ms":0.852,"outcome":"rejected"}
+{"name":"new-filter-home-25","path":"/filter","status":403,"ms":0.669,"outcome":"rejected"}
+{"name":"new-filter-home-50","path":"/filter","status":403,"ms":0.721,"outcome":"rejected"}
+{"name":"new-filter-home-75","path":"/filter","status":403,"ms":0.584,"outcome":"rejected"}
+{"name":"new-filter-home-100","path":"/filter","status":403,"ms":0.74,"outcome":"rejected"}
+{"name":"new-filter-home-200","path":"/filter","status":403,"ms":0.6,"outcome":"rejected"}
+{"name":"new-filter-home-300","path":"/filter","status":403,"ms":0.61,"outcome":"rejected"}
+{"name":"new-filter-home-450","path":"/filter","status":403,"ms":0.622,"outcome":"rejected"}
+{"name":"new-filter-home-700","path":"/filter","status":403,"ms":0.709,"outcome":"rejected"}
+{"name":"new-filter-home-1200","path":"/filter","status":403,"ms":1.036,"outcome":"rejected"}
+{"name":"new-browse-electronics-top","path":"/browse","status":200,"ms":1.547,"outcome":"rejected"}
+{"name":"new-browse-electronics-MO","path":"/browse","status":200,"ms":1.281,"outcome":"rejected"}
+{"name":"new-browse-electronics-key","path":"/browse","status":200,"ms":1.166,"outcome":"rejected"}
+{"name":"new-browse-electronics-radio","path":"/browse","status":200,"ms":1.22,"outcome":"served"}
+{"name":"new-browse-books-ic","path":"/browse","status":200,"ms":1.148,"outcome":"rejected"}
+{"name":"new-browse-books-NOV","path":"/browse","status":200,"ms":1.168,"outcome":"rejected"}
+{"name":"new-browse-books-graph","path":"/browse","status":200,"ms":1.119,"outcome":"rejected"}
+{"name":"new-browse-books-atlas","path":"/browse","status":200,"ms":0.969,"outcome":"served"}
+{"name":"new-browse-clothing-hat","path":"/browse","status":200,"ms":0.889,"outcome":"rejected"}
+{"name":"new-browse-clothing-S","path":"/browse","status":200,"ms":0.957,"outcome":"rejected"}
+{"name":"new-browse-clothing-ack","path":"/browse","status":200,"ms":0.983,"outcome":"rejected"}
+{"name":"new-browse-clothing-boots","path":"/browse","status":200,"ms":3.586,"outcome":"served"}
+{"name":"new-browse-home-la","path":"/browse","status":200,"ms":2.772,"outcome":"rejected"}
+{"name":"new-browse-home-CH","path":"/browse","status":200,"ms":3.363,"outcome":"rejected"}
+{"name":"new-browse-home-er","path":"/browse","status":200,"ms":1.344,"outcome":"rejected"}
+{"name":"new-browse-home-sofa","path":"/browse","status":200,"ms":1.019,"outcome":"served"}
+{"name":"new-browse-electronics-all","path":"/browse","status":200,"ms":0.97,"outcome":"rejected"}
+{"name":"new-browse-clothing-all","path":"/browse","status":200,"ms":1.034,"outcome":"rejected"}
+{"name":"new-browse-home-all","path":"/browse","status":200,"ms":0.877,"outcome":"rejected"}
+{"name":"new-browse-missing-category","path":"/browse","status":400,"ms":0.682,"outcome":"served"}

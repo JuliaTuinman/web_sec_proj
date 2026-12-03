@@ -283,7 +283,7 @@ async function independent() {
     });
 
     for (const endpoint of [
-      '/login', '/profile', '/search', '/filter'
+      '/login', '/profile', '/search', '/filter', '/browse'
     ]) {
       const subset = rows.filter(
         r => r.path === endpoint

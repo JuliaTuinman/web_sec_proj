@@ -99,7 +99,8 @@ defenses = [
     "mqm"
 ]
 
-families = ["operator", "js", "js-evasion"]
+# every family in the file, in the order harness.js wrote them
+families = list(dict.fromkeys(r["family"] for r in rows))
 
 lookup = {
     (r["defense"], r["family"]):
@@ -108,13 +109,13 @@ lookup = {
 }
 
 x = list(range(len(defenses)))
-width = 0.25
+width = 0.8 / len(families)
 
 plt.figure(figsize=(9, 5))
 
 for i, family in enumerate(families):
     positions = [
-        v + (i - 1) * width for v in x
+        v + (i - (len(families) - 1) / 2) * width for v in x
     ]
 
     values = [

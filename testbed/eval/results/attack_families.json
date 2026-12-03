@@ -1,0 +1,142 @@
+[
+  {
+    "defense": "none",
+    "family": "operator",
+    "total": 30,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "none",
+    "family": "js",
+    "total": 7,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "none",
+    "family": "js-evasion",
+    "total": 2,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "none",
+    "family": "regex-pattern",
+    "total": 3,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "sanitizer",
+    "family": "operator",
+    "total": 30,
+    "prevented": 30,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "sanitizer",
+    "family": "js",
+    "total": 7,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "sanitizer",
+    "family": "js-evasion",
+    "total": 2,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "sanitizer",
+    "family": "regex-pattern",
+    "total": 3,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "sanitizefilter",
+    "family": "operator",
+    "total": 30,
+    "prevented": 30,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "sanitizefilter",
+    "family": "js",
+    "total": 7,
+    "prevented": 7,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "sanitizefilter",
+    "family": "js-evasion",
+    "total": 2,
+    "prevented": 2,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "sanitizefilter",
+    "family": "regex-pattern",
+    "total": 3,
+    "prevented": 3,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "regex",
+    "family": "operator",
+    "total": 30,
+    "prevented": 30,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "regex",
+    "family": "js",
+    "total": 7,
+    "prevented": 7,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "regex",
+    "family": "js-evasion",
+    "total": 2,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "regex",
+    "family": "regex-pattern",
+    "total": 3,
+    "prevented": 0,
+    "prevention_pct": 0
+  },
+  {
+    "defense": "mqm",
+    "family": "operator",
+    "total": 30,
+    "prevented": 30,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "mqm",
+    "family": "js",
+    "total": 7,
+    "prevented": 7,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "mqm",
+    "family": "js-evasion",
+    "total": 2,
+    "prevented": 2,
+    "prevention_pct": 100
+  },
+  {
+    "defense": "mqm",
+    "family": "regex-pattern",
+    "total": 3,
+    "prevented": 0,
+    "prevention_pct": 0
+  }
+]
