@@ -18,8 +18,11 @@ async function main() {
   const protection = protections.load();
   if (protection.middleware) app.use(protection.middleware);
 
+  // mqm: the guard's effective settings, so the evaluation scripts can check the
+  // configuration they asked for is the one running
+  const mqm = protections.NAME === 'mqm' ? protection.getGuard().config : null;
   app.get('/health', (req, res) =>
-    res.json({ ok: true, protection: protections.NAME, mqmMode: process.env.MQM_MODE || null })
+    res.json({ ok: true, protection: protections.NAME, mqmMode: process.env.MQM_MODE || null, mqm })
   );
 
   app.use('/', require('./routes'));

@@ -39,6 +39,9 @@ services:
       MQM_MODE: ${MQM_MODE:-learn}
       MQM_SITE_KEY: ${MQM_SITE_KEY:-callsite}
       MQM_UNKNOWN: ${MQM_UNKNOWN:-block}
+      MQM_POLICY: ${MQM_POLICY:-strict}
+      MQM_MIN_COUNT: ${MQM_MIN_COUNT:-1}
+      MQM_REGEX_CLASSES: ${MQM_REGEX_CLASSES:-off}
       MQM_LOG: /usr/src/testbed/mqm-data/blocked.jsonl
     volumes:
       # MQM's learned model (and block log) live on the host, so a model learned in

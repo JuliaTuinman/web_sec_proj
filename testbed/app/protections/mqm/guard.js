@@ -3,7 +3,18 @@
 // Modes:
 //   learn    record the shape of every query at its site; never blocks
 //   enforce  block any query whose shape was never learned for its site
-//   monitor  like enforce, but only logs (shadow mode, for measuring before blocking)
+//   monitor  like enforce, but only logs (alert-only / shadow mode)
+//
+// Policy, for enforce mode (MQM_POLICY):
+//   strict   block every deviation from the learned shapes (default)
+//   graded   block only "hard" deviations (new operator, object or array where a scalar
+//            was expected, changed JavaScript, regex syntax where text was expected,
+//            unknown site, rare shape) and only alert on "soft" ones (a missing or extra
+//            plain field, one scalar type for another): legitimate shapes that training
+//            missed keep working and are logged for review (see diff.js isSoft, review.js)
+//
+// Poisoning resistance (MQM_MIN_COUNT, default 1): a learned shape only counts once it
+// was seen that many times in learn mode; rarer shapes are treated as unlearned.
 //
 // Site keying:
 //   callsite    "<collection>.<method>@<file>:<line>" (default; one model per query in the code)
@@ -11,7 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 const { shapeOf, canonical } = require('./shape');
-const { explain, formatReason } = require('./diff');
+const { explain, formatReason, isSoft } = require('./diff');
 const { Model } = require('./model');
 const { callerLocation } = require('./callsite');
 
@@ -35,6 +46,7 @@ const METHODS = {
 };
 
 const MODES = new Set(['learn', 'enforce', 'monitor']);
+const POLICIES = new Set(['strict', 'graded']);
 
 function createGuard(opts = {}) {
   const mode = (opts.mode || 'learn').toLowerCase();
@@ -43,6 +55,11 @@ function createGuard(opts = {}) {
   if (!['callsite', 'collection'].includes(siteKeying)) {
     throw new Error(`MQM: unknown site keying "${siteKeying}" (callsite | collection)`);
   }
+  const policy = (opts.policy || 'strict').toLowerCase();
+  if (!POLICIES.has(policy)) throw new Error(`MQM: unknown policy "${policy}" (strict | graded)`);
+  const minCount = Number(opts.minCount ?? 1);
+  if (!Number.isInteger(minCount) || minCount < 1) throw new Error(`MQM: min count must be a positive integer, got "${opts.minCount}"`);
+  const regexClasses = !!opts.regexClasses;
   const root = opts.root || process.cwd();
   const modelPath = opts.modelPath || path.join(root, 'mqm-data', 'model.json');
   const unknownSite = opts.unknownSite || 'block'; // block | allow (enforce/monitor only)
@@ -84,7 +101,7 @@ function createGuard(opts = {}) {
   // Core decision. Returns {allowed, site, reasons}; throws nothing.
   function check(site, query) {
     stats.checked++;
-    const shape = shapeOf(query);
+    const shape = shapeOf(query, { regexClasses });
     const canon = canonical(shape);
 
     if (mode === 'learn') {
@@ -99,14 +116,18 @@ function createGuard(opts = {}) {
       return { allowed: true, site, reasons: [] };
     }
 
-    if (model.has(site, canon)) { stats.allowed++; return { allowed: true, site, reasons: [] }; }
+    if (model.has(site, canon, minCount)) { stats.allowed++; return { allowed: true, site, reasons: [] }; }
     if (!model.hasSite(site) && unknownSite === 'allow') { stats.allowed++; return { allowed: true, site, reasons: [] }; }
 
-    const reasons = explain(model.shapesFor(site), shape);
-    const block = mode === 'enforce';
+    const seen = model.count(site, canon);
+    const reasons = seen > 0
+      ? [{ code: 'RARE_SHAPE', count: seen, minCount }]
+      : explain(model.shapesFor(site, minCount), shape);
+    const soft = reasons.every(isSoft);
+    const block = mode === 'enforce' && !(policy === 'graded' && soft);
     if (block) stats.blocked++; else { stats.flagged++; stats.allowed++; }
-    report({ action: block ? 'blocked' : 'flagged', site, shape: canon, reasons: reasons.map(formatReason), detail: reasons });
-    return { allowed: !block, site, reasons };
+    report({ action: block ? 'blocked' : 'flagged', site, shape: canon, soft, reasons: reasons.map(formatReason), detail: reasons });
+    return { allowed: !block, site, reasons, soft };
   }
 
   function siteKey(collName, method) {
@@ -148,11 +169,12 @@ function createGuard(opts = {}) {
   function wrapDb(db) {
     const origCollection = db.collection.bind(db);
     db.collection = (name, options) => wrapCollection(origCollection(name, options));
-    log(`[MQM] mode=${mode} siteKeying=${siteKeying} model=${modelPath} (${JSON.stringify(model.stats())})`);
+    log(`[MQM] mode=${mode} policy=${policy} minCount=${minCount} regexClasses=${regexClasses} siteKeying=${siteKeying} model=${modelPath} (${JSON.stringify(model.stats())})`);
     return db;
   }
 
-  return { mode, siteKeying, modelPath, model, stats, check, wrapCollection, wrapDb, save };
+  const config = { mode, policy, minCount, regexClasses, siteKeying, unknownSite };
+  return { mode, siteKeying, modelPath, model, stats, config, check, wrapCollection, wrapDb, save };
 }
 
 module.exports = { createGuard, METHODS };

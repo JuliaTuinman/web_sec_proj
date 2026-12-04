@@ -6,7 +6,29 @@
 //   NEW_FIELD        a non-operator field the site never used
 //   MISSING_FIELD    a field the site always sent is absent
 //   UNKNOWN_SITE     no shape was ever learned for this query site
+//   RARE_SHAPE       learned, but seen fewer than MQM_MIN_COUNT times (possible poisoning)
+//
+// isSoft() sorts reasons for the graded policy (MQM_POLICY=graded): a "soft" deviation
+// changes nothing an injection needs - a field left out or added with a plain value, or
+// one scalar type for another (e.g. a missing parameter arriving as undefined). Every
+// other reason - a new operator, an object or array where a scalar was expected,
+// changed JavaScript, a regex pattern where text was expected, an unknown site, a rare
+// shape - is "hard".
 const { canonical } = require('./shape');
+
+const SOFT_KINDS = new Set(['string', 'number', 'boolean', 'null', 'undefined', 'date', 'objectId']);
+
+function isSoft(r) {
+  switch (r.code) {
+    case 'MISSING_FIELD':
+    case 'NEW_FIELD':
+      return true; // operators under a new field are reported separately, as NEW_OPERATOR
+    case 'TYPE_MISMATCH':
+      return SOFT_KINDS.has(r.expected) && SOFT_KINDS.has(r.actual);
+    default:
+      return false;
+  }
+}
 
 function kind(shape) {
   if (Array.isArray(shape)) return 'array';
@@ -89,8 +111,9 @@ function formatReason(r) {
     case 'NEW_FIELD': return `unexpected field ${r.path}`;
     case 'MISSING_FIELD': return `missing field ${r.path}`;
     case 'UNKNOWN_SITE': return 'query site never seen in learn mode';
+    case 'RARE_SHAPE': return `shape seen only ${r.count} time(s) in learn mode (minimum ${r.minCount})`;
     default: return r.code;
   }
 }
 
-module.exports = { diff, explain, formatReason };
+module.exports = { diff, explain, formatReason, isSoft };

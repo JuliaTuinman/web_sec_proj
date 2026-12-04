@@ -32,6 +32,11 @@ Mongoose `sanitizeFilter`, a regex filter, MQM), and the evaluation harness.
   - Reviewed and merged each member's branch. Made `harness.js` generate `attack_families.csv` (it was written by
     hand) and the attack-family chart read its families from the data. Reran every experiment on the five-endpoint
     testbed and wrote up the results in [`testbed/eval/README.md`](testbed/eval/README.md#evaluation-results).
+  - Addressed the feedback on the proposal ([`docs/threat-model.md`](docs/threat-model.md)): a confusion matrix
+    (TP/FN/FP/TN, precision, recall, F1/F2) in the harness; regex classes against shape-preserving `$regex` attacks;
+    a minimum-count threshold and a model review tool against learn-phase poisoning; a graded policy and a
+    review-and-promote workflow for unseen legitimate shapes and shape drift; and `robustness_eval.js`, which
+    measures all of them.
 - **Philip Palomeque (MQM detector):** driver interception, shape extraction, `$where` JavaScript structure,
   call-site keying, learn/enforce/monitor modes, block explanations, unit and end-to-end tests.
 - **Samson Cournane (attacks and baselines):** the adapted payload set with a per-request oracle, the
@@ -58,7 +63,8 @@ the coverage experiments and limitations are in [`testbed/eval/README.md`](testb
 | **MQM** | **39/42** | **0%** | **0%** |
 
 \* by breaking legitimate queries: it rejects every `$where` and silently disables the app's own `$regex`.
-MQM's 3 misses are the shape-preserving `regex-pattern` attacks, the limitation stated in the proposal. Latency
+MQM's 3 misses are the shape-preserving `regex-pattern` attacks, the limitation stated in the proposal; with
+`MQM_REGEX_CLASSES=on` it prevents all 42, still with no false positives (see [`docs/threat-model.md`](docs/threat-model.md)). Latency
 differences between defenses were within run-to-run noise (MQM: at most about 0.3 ms per request).
 
 ## Quick start
@@ -91,16 +97,22 @@ With the stack up (`docker compose up --build -d`; the harness restarts the app 
 node testbed/eval/harness.js all
 node testbed/eval/extended_eval.js independent
 node testbed/eval/extended_eval.js randomized 5
+node testbed/eval/robustness_eval.js variants
+node testbed/eval/robustness_eval.js poisoning
+node testbed/eval/robustness_eval.js coverage 3
 python3 testbed/eval/plot_results.py
 python3 testbed/eval/plot_extended.py
+python3 testbed/eval/plot_robustness.py
 ```
 In order: the five-defense comparison plus fixed-order coverage, the independent benign set, randomized coverage
-(50 models, slow), and the figures (needs `matplotlib`). These overwrite `testbed/eval/results/`. See [`testbed/eval/README.md`](testbed/eval/README.md) for what each
+(50 models, slow), the MQM configurations side by side, learn-phase poisoning, strict vs graded policy under partial
+training (slow), and the figures (needs `matplotlib`). These overwrite `testbed/eval/results/`. See [`testbed/eval/README.md`](testbed/eval/README.md) for what each
 experiment measures.
 
 ## Layout
 ```
 docker-compose.yml        mongo + seed job + vulnerable app
+docs/threat-model.md      threat model, adaptive attackers, FP/FN plan, poisoning, drift (proposal feedback)
 testbed/
   app/server.js           Express bootstrap (permissive body/query parsing on purpose)
   app/routes.js           5 vulnerable endpoints: /login /search /profile /filter /browse
@@ -111,6 +123,7 @@ testbed/
   eval/harness.js         five-defense comparison (prevention, FPR, latency) + fixed-order training coverage
   eval/extended_eval.js   independent benign set + randomized training coverage
   eval/independent_payloads.js  120 benign requests never used for training
+  eval/robustness_eval.js MQM options, learn-phase poisoning, strict vs graded policy under partial training
   eval/plot_*.py          figures from the CSVs
   eval/results/           raw JSONL, summary CSV/JSON and figures from the last full run
   seed/seed.js            deterministic reseed (10 users, 26 products)
@@ -143,7 +156,8 @@ Code: `testbed/app/protections/mqm.js` (entry, reads env) and `testbed/app/prote
 | `js-structure.js` | `$where` JavaScript -> token structure with literals replaced (`this . category == STR && this . price <= NUM`) |
 | `callsite.js` | query-site key = `<collection>.<method>@<file>:<line>` of the app code that issued the query |
 | `diff.js` | explains a block against the closest learned shape (`NEW_OPERATOR`, `TYPE_MISMATCH`, `JS_STRUCTURE`, ...) |
-| `model.js` | learned model, saved as readable JSON |
+| `model.js` | learned model, saved as readable JSON (with a count per shape) |
+| `review.js` | CLI for people: `model` (shapes with counts; rare and suspicious ones marked), `pending` (what was blocked or alerted), `promote` (add reviewed shapes to the model) |
 
 Learn, then enforce:
 ```
@@ -166,6 +180,18 @@ New shapes are saved immediately; counts are flushed within 1 s. Learning adds t
 | `MQM_SITE_KEY` | `callsite` / `collection` (coarser: one model per collection+method) | `callsite` |
 | `MQM_UNKNOWN` | `block` / `allow` queries from a site never seen while learning | `block` |
 | `MQM_LOG` | JSONL file, one line per blocked/flagged query (site, shape, reasons) | set in compose |
+| `MQM_POLICY` | `strict` (block every deviation) / `graded` (block operator, type, JavaScript and regex changes; only alert on a missing or extra plain field or a scalar type change) | `strict` |
+| `MQM_MIN_COUNT` | a learned shape counts only after this many sightings in learn mode (against learn-phase poisoning) | `1` |
+| `MQM_REGEX_CLASSES` | `on`: a `$regex` string is `regex:literal` (plain text) or `regex:pattern` (regex syntax), so a malicious pattern inside a learned `$regex` changes the shape. Relearn after changing it | `off` |
+
+All three are passed through `docker-compose.yml`, e.g.
+`PROTECTION=mqm MQM_MODE=enforce MQM_REGEX_CLASSES=on docker compose up -d --force-recreate app`.
+`GET /health` shows the settings in effect.
+
+Reviewing the model and alerts (from `testbed/`): `node app/protections/mqm/review.js model --min-count 2`,
+`node app/protections/mqm/review.js pending`, `node app/protections/mqm/review.js promote --yes` (stop the app first;
+promotes only soft deviations unless given `--include-hard`).
+How these answer poisoning, shape drift and unseen shapes is in [`docs/threat-model.md`](docs/threat-model.md).
 
 For the harness: a blocked query returns **403** with `detail` naming the site and reasons, e.g.
 `MQM blocked query at users.findOne@app/routes.js:18: object where string expected at filter.password; new operator $ne at filter.password`.
@@ -174,8 +200,12 @@ Notes and limitations:
 - Site keys contain line numbers: **relearn after editing `routes.js`**, or use `MQM_SITE_KEY=collection`.
 - Shapes are exact: a benign request whose shape was never seen in training (e.g. a missing field, a number
   instead of a string) is blocked. That is the false-positive rate the coverage experiment measures.
+  `MQM_MODE=monitor` (alert only) and `MQM_POLICY=graded` (alert on soft deviations) keep such requests working.
 - Attacks that keep the shape get through, e.g. a malicious pattern inside a `$regex` the site already uses: the
-  3 `regex-pattern` attacks on `/browse` measure this.
+  3 `regex-pattern` attacks on `/browse` measure this. `MQM_REGEX_CLASSES=on` closes this case (42/42 prevented,
+  no false positives); other value-level attacks remain out of reach of a shape.
+- Anything seen in learn mode is learned, attacks included (poisoning): learn from trusted traffic, set
+  `MQM_MIN_COUNT`, and check `review.js model` before enforcing.
 - Not inspected: `insert*` documents, cursor modifiers such as `.sort(userInput)`, regex literals inside `$where`
   (lexed as division, so they can only cause false positives, never misses).
 - Overhead (microbenchmark, M-series Mac): ~9 µs/query with `callsite` keying (mostly stack capture),

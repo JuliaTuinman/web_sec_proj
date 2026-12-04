@@ -1,0 +1,6 @@
+config,learned_shapes,attacks,prevented,attacks_alerted,regex_pattern_prevented,benign_rejected,benign_alerts,independent,independent_rejected,independent_fpr_pct,independent_alerts,tp,fn,fp,tn,fnr_pct,precision,recall,f1,f2
+strict,7,42,39,39,0,0,0,120,0,0,0,39,3,0,33,7.143,1,0.929,0.963,0.942
+graded,7,42,39,39,0,0,0,120,0,0,0,39,3,0,33,7.143,1,0.929,0.963,0.942
+monitor,7,42,0,39,0,0,0,120,0,0,0,0,42,0,33,100,0,0,0,0
+strict+regex-classes,7,42,42,42,3,0,0,120,0,0,0,42,0,0,33,0,1,1,1,1
+graded+regex-classes,7,42,42,42,3,0,0,120,0,0,0,42,0,0,33,0,1,1,1,1
